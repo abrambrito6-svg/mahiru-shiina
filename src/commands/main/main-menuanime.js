@@ -83,7 +83,7 @@ contextInfo: {
 mentionedJid: [m.sender],
 isForwarded: true,
 forwardedNewsletterMessageInfo: {
-newsletterJid: '120363335626706839@newsletter',
+newsletterJid: '120363427643259597@newsletter',
 newsletterName: '..⃗. 💌 ⌇ ¡Noticias y más de tu idol favorita! ⊹ ִ ּ',
 serverMessageId: -1,
 },
