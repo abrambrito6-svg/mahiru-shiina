@@ -555,7 +555,7 @@ return conn.reply(m.chat, `🥀 Baileys rechazó la solicitud del código para +
 }
 const formattedCode = rawCode.match(/.{1,4}/g)?.join("-") || rawCode
 const mediaMessage = await prepareWAMessageMedia({
-image: { url: "https://files.catbox.moe/rt1yfo.jpeg" }
+image: { url: "https://i.ibb.co/WNQJTV36/IMG-20260722-WA0051.jpg" }
 }, { upload: conn.waUploadToServer })
 const interactivePayload = generateWAMessageFromContent(m.chat, {
 viewOnceMessage: {
