@@ -737,8 +737,8 @@ mentionedJid: [m.sender, userId],
 isForwarded: true,
 forwardingScore: 999,
 forwardedNewsletterMessageInfo: {
-newsletterJid: '120363335626706839@newsletter',
-newsletterName: '..⃗. 💌 ⌇ ¡Noticias y más de tu idol favorita! ⊹ ִ ּ',
+newsletterJid: '120363427643259597@newsletter',
+newsletterName: '..⃗.  ⌇ ¡Noticias y más de tu idol favorita! ⊹ ִ ּ',
 serverMessageId: -1}}
 }, { quoted: m });
 
