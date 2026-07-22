@@ -1,6 +1,6 @@
 import { WAMessageStubType } from '@whiskeysockets/baileys'
-const newsletterJid = '120363335626706839@newsletter';
-const newsletterName = '𖥔ᰔᩚ⋆｡˚ ꒰🍒 ʀᴜʙʏ-ʜᴏꜱʜɪɴᴏ | ᴄʜᴀɴɴᴇʟ-ʙᴏᴛ 💫꒱࣭';
+const newsletterJid = '120363427643259597@newsletter';
+const newsletterName = '𖥔ᰔᩚ⋆｡˚ ꒰mahiru shiina | ᴄʜᴀɴɴᴇʟ-ʙᴏᴛ 💫꒱࣭';
 
 function normalizeMentionJid(value) {
 if (!value) return null
