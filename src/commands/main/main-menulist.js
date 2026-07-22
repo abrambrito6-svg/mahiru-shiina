@@ -12,7 +12,7 @@ before: `𝙃𝙤𝙡𝙖 *%name*-san ${ucapan()}
 （„• ֊ •„)♡
 ┏━━∪∪━⏤͟͟͞͞★꙲⃝͟🌷❈┉━━━┓
 ┃  *𝖨𝖭𝖥𝖮 𝖣𝖤 𝖫𝖠 𝖡𝖮𝖳* ┃┈──❊:::::::¨¨*:::::::❊──┈
-┃ ◦ 👑 *Creador:* Dioneibi
+┃ ◦ 👑 *Creador:* +502 56037776
 ┃ ◦ 🌎 *Modo:* Pública
 ┃ ◦ 💻 *Baileys:* Multi Device
 ┃ ◦ ⏰ *Tiempo Activa:* %uptime
@@ -175,7 +175,7 @@ participant: '0@s.whatsapp.net'
 async function getMenuMedia(conn) {
 const cached = menuMediaCache.get(conn);
 if (cached) return cached;
-const media = await prepareWAMessageMedia({ image: { url: 'https://files.catbox.moe/yenx0h.png' } }, { upload: conn.waUploadToServer });
+const media = await prepareWAMessageMedia({ image: { url: 'https://i.ibb.co/WNQJTV36/IMG-20260722-WA0051.jpg' } }, { upload: conn.waUploadToServer });
 menuMediaCache.set(conn, media);
 return media;
 }
