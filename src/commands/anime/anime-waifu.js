@@ -1,6 +1,6 @@
 import { resolveIdentityName } from '../../core/identity-utils.js'
-const newsletterJid  = '120363335626706839@newsletter';
-const newsletterName = '🌸『 Ruby-Hoshino Waifu Channel 』🌸';
+const newsletterJid  = '120363427643259597@newsletter';
+const newsletterName = '☠︎ 𖤐『 𝐊𝐚𝐧𝐞𝐤𝐢 • 𝐁𝐥𝐚𝐜𝐤 』𖤐';
 
 let handler = async (m, { conn, usedPrefix, command }) => {
 try {

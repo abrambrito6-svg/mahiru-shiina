@@ -1,60 +1,99 @@
-
+import { prepareWAMessageMedia } from '@whiskeysockets/baileys'
 let handler = async (m, { conn }) => {
 const texto = `
-🆔⊹ 𝐌𝐄𝐍𝐔 𝐏𝐄𝐑𝐅𝐈𝐋 ⊹📇
+╭━━〔 🌸 𝗣𝗘𝗥𝗙𝗜𝗟 • 𝗠𝗘𝗡𝗨 🌸 〕━━⬣
 
-░ ⃝🌀ᩧ᳕ᬵ *#setname*
-> ✦ Establece un nombre personalizado para tu perfil.
-░ ⃝🌀ᩧ᳕ᬵ *#setage • #edad*
-> ✦ Agrega o actualiza tu edad en el bot.
-░ ⃝🌀ᩧ᳕ᬵ *#unreg • #quitaregistro*
-> ✦ Resetea tu cuenta y elimina tus datos guardados.
-░ ⃝🌀ᩧ᳕ᬵ *#profile • #perfil*
-> ✦ Muestra tu perfil de usuario.
-░ ⃝🌀ᩧ᳕ᬵ *#marry* [mension / etiquetar]
-> ✦ Propón matrimonio a otro usuario.
-░ ⃝🌀ᩧ᳕ᬵ *#divorce*
-> ✦ Divorciarte de tu pareja.
-░ ⃝🌀ᩧ᳕ᬵ *#setgenre • #setgenero*
-> ✦ Establece tu género en el perfil del bot.
-░ ⃝🌀ᩧ᳕ᬵ *#delgenre • #delgenero*
-> ✦ Elimina tu género del perfil del bot.
-░ ⃝🌀ᩧ᳕ᬵ *#setbirth • #setcumpleaños*
-> ✦ Establece tu fecha de nacimiento en el perfil del bot.
-░ ⃝🌀ᩧ᳕ᬵ *#delbirth*
-> ✦ Elimina tu fecha de nacimiento del perfil del bot.
-░ ⃝🌀ᩧ᳕ᬵ *#setdescription • #setdesc*
-> ✦ Establece una descripción en tu perfil del bot.
-░ ⃝🌀ᩧ᳕ᬵ *#deldescription • #deldesc*
-> ✦ Elimina la descripción de tu perfil del bot.
-░ ⃝🌀ᩧ᳕ᬵ *#lb • #lboard* + <Paginá>
-> ✦ Top de usuarios con más (experiencia y nivel).
-░ ⃝🌀ᩧ᳕ᬵ *#level • #lvl* + <@Mencion>
-> ✦ Ver tu nivel y experiencia actual.
-░ ⃝🌀ᩧ᳕ᬵ *#comprarpremium • #premium*
-> ✦ Compra un pase premium para usar el bot sin límites.
-░ ⃝🌀ᩧ᳕ᬵ *#confesiones • #confesar*
-> ✦ Confiesa tus sentimientos a alguien de manera anonima.
-╰────︶.︶ ⸙ ͛ ͎ ͛  ︶.︶ ੈ₊˚༅
-`.trim();
+❖ 👤 #setname
+> Cambia el nombre que aparecerá en tu perfil.
+
+❖ 🎂 #setage | #edad
+> Actualiza tu edad dentro del sistema.
+
+❖ 🗑️ #unreg | #quitaregistro
+> Elimina por completo tu registro.
+
+❖ 📖 #profile | #perfil
+> Consulta toda tu información.
+
+❖ 💍 #marry @usuario
+> Envía una propuesta de matrimonio.
+
+❖ 💔 #divorce
+> Finaliza tu matrimonio actual.
+
+❖ ⚧️ #setgenre
+> Configura tu género.
+
+❖ 🚮 #delgenre
+> Elimina el género registrado.
+
+❖ 🎉 #setbirth
+> Guarda tu fecha de cumpleaños.
+
+❖ ❌ #delbirth
+> Borra tu fecha de nacimiento.
+
+❖ 📝 #setdescription
+> Añade una biografía personalizada.
+
+❖ 🧹 #deldescription
+> Elimina tu biografía.
+
+❖ 🏆 #lb | #lboard
+> Ranking global de usuarios.
+
+❖ 📈 #level | #lvl
+> Consulta tu nivel y experiencia.
+
+❖ 💎 #premium
+> Obtén beneficios exclusivos.
+
+❖ 💌 #confesar
+> Envía una confesión anónima.
+
+╰━━━━━━━━━━━━━━━━━━⬣
+`.trim()
+
+const banner = 'https://files.catbox.moe/4pqyzv.jpg'
+const link = 'https://whatsapp.com/channel/0029Vb6XXXXXXXX'
 
 await conn.sendMessage(
 m.chat,
 {
-image: { url: 'https://files.catbox.moe/a2cyzt.jpeg' },
+image: { url: banner },
 caption: texto,
+
+linkPreview: await prepareWAMessageMedia(
+{
+image: { url: banner }
+},
+{
+upload: conn.waUploadToServer,
+mediaTypeOverride: 'thumbnail-link'
+}
+).then(({ imageMessage }) => ({
+'canonical-url': link,
+'matched-text': link,
+title: '🌸 Mahiru Shiina',
+description: 'Menú de Perfil',
+jpegThumbnail: imageMessage?.jpegThumbnail
+? Buffer.from(imageMessage.jpegThumbnail)
+: undefined,
+highQualityThumbnail: imageMessage
+})),
+
 contextInfo: {
 mentionedJid: [m.sender],
 isForwarded: true,
 forwardedNewsletterMessageInfo: {
-newsletterJid: '120363335626706839@newsletter',
-newsletterName: '..⃗. 💌 ⌇ ¡Noticias y más de tu idol favorita! ⊹ ִ ּ',
-serverMessageId: -1,
-},
-},
+newsletterJid: '120363427643259597@newsletter',
+newsletterName: '..⃗. ☠︎『 𝑻𝒐𝒌𝒚𝒐 • 𝑮𝒉𝒐𝒖𝒍 』☾ִ ּ',
+serverMessageId: -1
+}
+}
 },
 { quoted: fkontak }
-);
+)
 };
 
 handler.command = ['menuperfil', 'perfilmenu'];

@@ -8,7 +8,7 @@ return Math.max(0, moment().diff(moment(timestamp * 1000), 'milliseconds'))
 
 let handler = async (m, { conn }) => {
 const latensi = getWhatsAppLatency(m)
-conn.reply(m.chat, `🍭 *¡Pong!*\n> Tiempo ⴵ ${latensi}ms`, m)
+conn.reply(m.chat, ` *¡Pong!*\n> Tiempo ⴵ ${latensi}ms`, m)
 }
 handler.help = ['ping']
 handler.tags = ['info']

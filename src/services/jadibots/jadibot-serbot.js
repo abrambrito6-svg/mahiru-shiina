@@ -547,7 +547,7 @@ return conn.reply(m.chat, `🥀 Envía un número válido para generar el códig
 }
 let rawCode
 try {
-rawCode = await sock.requestPairingCode(pairingPhone, "RUBYCHAN")
+rawCode = await sock.requestPairingCode(pairingPhone, "MAHIRUXX")
 } catch (error) {
 pairingCodeSent = false
 clearPairingCodeLock()

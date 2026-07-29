@@ -1,53 +1,51 @@
-
 let handler = async (m, { conn }) => {
 const texto = `
-🔍⊹ 𝐌𝐄𝐍𝐔 𝐃𝐄 𝐁𝐔́𝐒𝐐𝐔𝐄𝐃𝐀𝐒 ⊹🔎
+𝗠𝗘𝗡𝗨 𝗗𝗘 𝗕𝗨𝗦𝗤𝗨𝗘𝗗𝗔𝗦
 
-⌈ ׄ 𝅄ׁ֢◯⃟▒ ꕀ▿⃟⃞🪴 ◯⃝◦・ׄ. *#tiktoksearch • #tiktoks*
-> ✦ Buscador de videos de TikTok.
-| ׄ 𝅄ׁ֢◯⃟▒ ꕀ▿⃟⃞🪴 ◯⃝◦・ׄ. *#ytsearch • #yts*
-> ✦ Realiza búsquedas en YouTube.
-| ׄ 𝅄ׁ֢◯⃟▒ ꕀ▿⃟⃞🪴 ◯⃝◦・ׄ. *#githubsearch*
-> ✦ Buscador de usuarios de GitHub.
-| ׄ 𝅄ׁ֢◯⃟▒ ꕀ▿⃟⃞🪴 ◯⃝◦・ׄ. *#pin • #pinterest*
-> ✦ Buscador de imágenes de Pinterest.
-| ׄ 𝅄ׁ֢◯⃟▒ ꕀ▿⃟⃞🪴 ◯⃝◦・ׄ. *#imagen • #image*
-> ✦ Buscador de imágenes en Google.
-| ׄ 𝅄ׁ֢◯⃟▒ ꕀ▿⃟⃞🪴 ◯⃝◦・ׄ. *#animesearch • #animess*
-> ✦ Buscador de animes en TioAnime.
-| ׄ 𝅄ׁ֢◯⃟▒ ꕀ▿⃟⃞🪴 ◯⃝◦・ׄ. *#animei • #animeinfo*
-> ✦ Buscador de capítulos de #animesearch.
-| ׄ 𝅄ׁ֢◯⃟▒ ꕀ▿⃟⃞🪴 ◯⃝◦・ׄ. *#infoanime*
-> ✦ Buscador de información de anime/manga.
-| ׄ 𝅄ׁ֢◯⃟▒ ꕀ▿⃟⃞🪴 ◯⃝◦・ׄ. *#hentaimanga • #3hentai*
-> ✦ Busca mangas hentai y permite descargarlos en PDF.
-| ׄ 𝅄ׁ֢◯⃟▒ ꕀ▿⃟⃞🪴 ◯⃝◦・ׄ. *#xnxxsearch • #xnxxs*
-> ✦ Buscador de videos de XNXX.
-| ׄ 𝅄ׁ֢◯⃟▒ ꕀ▿⃟⃞🪴 ◯⃝◦・ׄ. *#xvsearch • #xvideossearch*
-> ✦ Buscador de videos de Xvideos.
-| ׄ 𝅄ׁ֢◯⃟▒ ꕀ▿⃟⃞🪴 ◯⃝◦・ׄ. *#pornhubsearch • #phsearch*
-> ✦ Buscador de videos de Pornhub.
-| ׄ 𝅄ׁ֢◯⃟▒ ꕀ▿⃟⃞🪴 ◯⃝◦・ׄ. *#npmjs*
-> ✦ Buscador de paquetes en npmjs.
-᷼︶۪۪۪۪፝֟᷼︶᷼╰──────✧──────╯᷼︶᷼
+✦ #tiktoksearch • #tiktoks
+  ✧ buscador de videos de tiktok
+✦ #ytsearch • #yts
+  ✧ busquedas en youtube
+✦ #githubsearch
+  ✧ buscador de usuarios de github
+✦ #pin • #pinterest
+  ✧ buscador de imagenes de pinterest
+✦ #imagen • #image
+  ✧ buscador de imagenes de google
+✦ #animesearch • #animess
+  ✧ buscador de animes en tioanime
+✦ #animei • #animeinfo
+  ✧ buscador de capitulos
+✦ #infoanime
+  ✧ informacion de anime y manga
+✦ #hentaimanga • #3hentai
+  ✧ busca mangas hentai en pdf
+✦ #xnxxsearch • #xnxxs
+  ✧ buscador de videos xnxx
+✦ #xvsearch • #xvideossearch
+  ✧ buscador de videos xvideos
+✦ #pornhubsearch • #phsearch
+  ✧ buscador de videos pornhub
+✦ #npmjs
+  ✧ buscador de paquetes npm
 `.trim();
 
 await conn.sendMessage(
 m.chat,
 {
-image: { url: 'https://files.catbox.moe/jau272.jpeg' },
+image: { url: 'https://i.postimg.cc/T2Wmfmtq/https_//i.postimg.cc/XXXXXXXX/mahiru-shiina-Navi-1.jpg' },
 caption: texto,
 contextInfo: {
 mentionedJid: [m.sender],
 isForwarded: true,
 forwardedNewsletterMessageInfo: {
-newsletterJid: '120363335626706839@newsletter',
-newsletterName: '..⃗. 💌 ⌇ ¡Noticias y más de tu idol favorita! ⊹ ִ ּ',
+newsletterJid: '120363427643259597@newsletter',
+newsletterName: '☠︎ 𖤐『 𝐊𝐚𝐧𝐞𝐤𝐢 • 𝐁𝐥𝐚𝐜𝐤 』𖤐',
 serverMessageId: -1,
 },
 },
 },
-{ quoted: fkontak }
+{ quoted: m }
 );
 };
 

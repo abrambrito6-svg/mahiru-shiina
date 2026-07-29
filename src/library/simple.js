@@ -430,8 +430,8 @@ END:VCARD
           forwardingScore: 1,
           isForwarded: true,
           forwardedNewsletterMessageInfo: {
-            newsletterJid: '120363322713003916@newsletter',
-            newsletterName: 'Aika-Bot-MD ¡New Channe! 🍂', 
+            newsletterJid: '120363427643259597@newsletter',
+            newsletterName: '☠︎ 𖤐『 𝐊𝐚𝐧𝐞𝐤𝐢 • 𝐁𝐥𝐚𝐜𝐤 』𖤐', 
             serverMessageId: '' }, 
                 ...options
                 }

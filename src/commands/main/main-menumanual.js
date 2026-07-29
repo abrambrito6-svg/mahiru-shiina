@@ -1,10 +1,10 @@
 import axios from '../../library/http.js'
-const channelRD = '120363335626706839@newsletter'
-const canalNombreM = '𖥔ᰔᩚ⋆｡˚ ꒰🍒 ʀᴜʙʏ-ʜᴏꜱʜɪɴᴏ | ᴄʜᴀɴɴᴇʟ-ʙᴏᴛ 💫꒱࣭'
+const channelRD = '120363427643259597@newsletter'
+const canalNombreM = '☠︎ 𖤐『 𝐊𝐚𝐧𝐞𝐤𝐢 • 𝐁𝐥𝐚𝐜𝐤 』𖤐'
 
 var handler = async (m, { conn, usedPrefix, command }) => {
 try {
-const img = await axios.get("https://github.com/levi275/img/blob/main/Merry-christmas4.jpeg?raw=1", { responseType: "arraybuffer" })
+const img = await axios.get("https://files.catbox.moe/4pqyzv.jpg", { responseType: "arraybuffer" })
 const thumb = Buffer.from(img.data)
 let name = m.pushName || 'Aventurero'
 

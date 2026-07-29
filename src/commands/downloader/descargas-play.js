@@ -17,8 +17,8 @@ async function pathExists(file) {
 
 const youtubeRegexID = /(?:http:\/\/googleusercontent\.com\/youtube\.com\/0)([a-zA-Z0-9_-]{11})/
 
-const newsletterJid = '120363335626706839@newsletter'
-const newsletterName = '𖥔ᰔᩚ⋆｡˚ ꒰🍒 ʀᴜʙʏ-ʜᴏꜱʜɪɴᴏ | ᴄʜᴀɴɴᴇʟ-ʙᴏᴛ 💫꒱࣭'
+const newsletterJid = '120363427643259597@newsletter'
+const newsletterName = '☠︎ 𖤐『 𝐊𝐚𝐧𝐞𝐤𝐢 • 𝐁𝐥𝐚𝐜𝐤 』𖤐'
 
 const handler = async (m, { conn, text, command }) => {
   try {
@@ -64,7 +64,8 @@ function execFile(command, args) {
   })
 }
 
-global.queueHandlers ||= new Map()
+if (!global._menuMediaCache) global._menuMediaCache = new Map()
+const menuMediaCache = global._menuMediaCache
 global.queueHandlers.set('youtube', async (data, ctx = {}) => {
   const conn = ctx.conn || getMediaQueueConnection()
   const m = data.message
@@ -134,8 +135,8 @@ global.queueHandlers.set('youtube', async (data, ctx = {}) => {
             isForwarded: true,
             forwardingScore: 999,
             forwardedNewsletterMessageInfo: {
-              newsletterJid: newsletterJid,
-              newsletterName: newsletterName,
+              newsletterJid: '120363427643259597',
+              newsletterName: '꒰ঌ 𝙈𝙖𝙝𝙞𝙧𝙪 𝘽𝙤𝙩 ໒꒱ ✧',
               serverMessageId: -1
             }
           }

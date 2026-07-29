@@ -1,6 +1,6 @@
 import { WAMessageStubType } from '@whiskeysockets/baileys'
 const newsletterJid = '120363427643259597@newsletter';
-const newsletterName = '𖥔ᰔᩚ⋆｡˚ ꒰mahiru shiina | ᴄʜᴀɴɴᴇʟ-ʙᴏᴛ 💫꒱࣭';
+const newsletterName = '꒰ঌ 𝙈𝙖𝙝𝙞𝙧𝙪 𝘽𝙤𝙩 ໒꒱ ✧꒱࣭';
 
 function normalizeMentionJid(value) {
 if (!value) return null
@@ -52,7 +52,7 @@ if (!userId) continue;
 const targetJid = normalizeMentionJid(userId) || normalizeMentionJid(m.sender)
 if (!targetJid) continue
 try {
-const pp = await conn.profilePictureUrl(targetJid, 'image').catch(() => 'https://i.ibb.co/WNQJTV36/IMG-20260722-WA0051.jpg')
+const pp = await conn.profilePictureUrl(targetJid, 'image').catch(() => 'https://i.pinimg.com/736x/40/5a/17/405a170d05df4de50e01e8c5cd2a7250.jpg')
 const username = mentionLabel(targetJid)
 const groupName = groupMetadata?.subject || 'este grupo'
 const desc = groupMetadata?.desc?.toString() || 'Sin descripción'
@@ -67,20 +67,20 @@ text = `
 ︶᮫໋۪۪᷼͡⏝᜔໋〫᷑ׄ♡᜔ׅ𝆬۟┅᮫໋ׅׄ᪲︶᮫᜔ׅᷭ͡⏝᮫᜔〪ׅ〫𝆬⢥ֶ𝆬✿۪۪𝆬֟🍒̷̸᩠〪۪۪〫〫〫ᷭ✿ֶ〫𝆬⡬᮫〪ׅׄ⏝᮫໋〪ׅ〫𝆬ׄ͡︶᜔ׄ┅᮫۪۪᪲
 
 ✿ ㅤ ׄㅤ 🪷̸ㅤ ˒˓ㅤ 𓏸̶ ㅤ ׄ   ✿
-\`\`\`B I E N V E N I D O\`\`\`
+\`\`\`WELCOME TOO\`\`\`
 
-*${toFancy("_͜𐨎݃🌹 ᩬᩬ̷̸໋  𐇽֟፝͝▱ֺּUsuario ̷̸̸̷ׁ່֢݁ᮢ▭ᮬ─")}* ${username}
-*${toFancy("_͜𐨎݃🌹 ᩬᩬ̷̸໋  𐇽֟፝͝▱ֺּGrupo ̷̸̸̷ׁ່֢݁ᮢ▭ᮬ─")}* ${groupName}
+*${toFancy("_͜𐨎݃🙀 ᩬᩬ̷̸໋  𐇽֟፝͝▱ֺּUsuario ̷̸̸̷ׁ່֢݁ᮢ▭ᮬ─")}* ${username}
+*${toFancy("_͜𐨎݃✦ ᩬᩬ̷̸໋  𐇽֟፝͝▱ֺּGrupo ̷̸̸̷ׁ່֢݁ᮢ▭ᮬ─")}* ${groupName}
 
-ֺ    ﾺ  ۪  ﹙🌹 ֺ    𔓗
-_*/𝐓𝐞𝐧𝐞𝐦𝐨𝐬 𝐦𝐮𝐜𝐡𝐨 𝐩𝐨𝐫 𝐥𝐨 𝐜𝐮𝐚𝐥 𝐜𝐫𝐞𝐜𝐞𝐫 𝐲 𝐝𝐞𝐬𝐚𝐫𝐫𝐨𝐥𝐥𝐚𝐫𝐧𝐨𝐬 𝐦𝐮𝐜𝐡𝐨 𝐦𝐚́𝐬 𝐞𝐧 𝐞𝐥 𝐠𝐫𝐮𝐩𝐨 𝐞𝐫𝐞𝐬 𝐁𝐢𝐞𝐧𝐯𝐞𝐧𝐢𝐝𝐨 𝐬𝐢𝐧 𝐢𝐦portar 𝐪𝐮𝐞.../*_
+ֺ    ﾺ  ۪  ﹙ ֺ    𔓗
+_*/We have a lot of room to grow, welcome to the group xd.../*_
 
 ┌͡╼᮫͜  ⟆ ✿̼⃜  ${toFancy("Estadísticas")} ㅤ
-┆᮫⌣⃕╼̟ᜒ 👥 : ${groupSize}
-┆⌣⃕╼̟ᜒ 📅 : ${fecha}
+┆᮫⌣⃕╼̟ᜒ  : ${groupSize}
+┆⌣⃕╼̟ᜒ  : ${fecha}
 └͡╼᮫͜ ⌢᜔֔⌣ׄ𝅄⌢ֵ݊⌣֘ ܁ ⌢᜔֔⌣ׄ𝅄⌢ֵ݊⌣֘܁⌢̼ׄ
 
-︶᮫໋۪۪᷼͡⏝᜔໋〫᷑ׄ♡᜔ׅ𝆬۟┅᮫໋ׅׄ᪲︶᮫᜔ׅᷭ͡⏝᮫᜔〪ׅ〫𝆬⢥ֶ𝆬✿۪۪𝆬֟🍒̷̸᩠〪۪۪〫〫〫ᷭ✿ֶ〫𝆬
+︶᮫໋۪۪᷼͡⏝᜔໋〫᷑ׄ♡᜔ׅ𝆬۟┅᮫໋ׅׄ᪲︶᮫᜔ׅᷭ͡⏝᮫᜔〪ׅ〫𝆬⢥ֶ𝆬✿۪۪𝆬֟✦✿ֶ〫𝆬
 
 > establece un mensaje de bienvenida con #setwelcome`.trim()
 }

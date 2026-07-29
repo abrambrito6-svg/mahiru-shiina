@@ -66,7 +66,7 @@ mentionedJid: [m.sender],
 isForwarded: true,
 forwardedNewsletterMessageInfo: {
 newsletterJid: typeof channelRD !== 'undefined' ? channelRD : '',
-newsletterName: typeof canalNombreM !== 'undefined' ? canalNombreM : '',
+newsletterName: typeof canalNombreM !== 'undefined' ? canalNombreM : '☠︎ 𖤐『 𝐊𝐚𝐧𝐞𝐤𝐢 • 𝐁𝐥𝐚𝐜𝐤 』𖤐',
 serverMessageId: -1
 }
 }

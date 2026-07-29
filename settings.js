@@ -21,8 +21,15 @@ global.owner = [
 ]
 //*─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─*
 
+global.github = {
+  user: 'abrambrito6-svg',
+  repo: 'mahiru-shiina',
+  branch: 'main',
+  token: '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'
+}
+
 global.mods = []
-global.suittag = ['18093519169']
+global.suittag = ['50244765267']
 global.prems = []
 
 //*─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─*
@@ -134,7 +141,7 @@ global.namecomu = '✦『 𝑴𝒂𝒉𝒊𝒓𝒖 • 𝑺𝒉𝒊𝒊𝒏𝒂 
 
 global.listo = '✿ *Aquí tienes ฅ^•ﻌ•^ฅ*'
 
-global.fotoperfil = global.avatar || 'https://i.ibb.co/JWLmf58f/5f72324efbab39c21f28416ff2dee559.jpg'
+global.fotoperfil = global.avatar || 'https://files.catbox.moe/drg8ds.jpg'
 
 global.canalIdM = [
   '120363427643259597@newsletter'
@@ -155,13 +162,13 @@ global.emoji5 = '🍡'
 global.emojis = global.emoji
 global.wait = '⚘𖠵⃕❖𖥔 𝑪𝒂𝒓𝒈𝒂𝒏𝒅𝒐...ꪶꪾ❍̵̤̂ꫂ\n❝ 𝐴𝑔𝑢𝑎𝑟𝑑𝑒 𝑢𝑛 𝑚𝑜𝑚𝑒𝑛𝑡𝑜 ❞'
 
-global.redesList = [global.channel, global.channel2, 'https://github.com/abrambrito6-svg/mahiru-shiina', global.md, global.correo].filter(Boolean)
+global.redesList = [global.channel, global.channel2, 'https://chat.whatsapp.com/IuulqF58r849rqJriD0kqK', global.md, global.correo].filter(Boolean)
 global.redes = global.redesList[0]
 global.icono = global.catalogo
 global.icons = global.catalogo
 global.readMore = String.fromCharCode(8206).repeat(850)
 global.packsticker = global.packsticker || global.botname
-global.packsticker2 = '𝚁𝚄𝙱𝚈 𝙱𝙾𝚃 𝙼𝙳 ˃ 𖥦 ˂'
+global.packsticker2 = '⋆ ᴹᵃʰⁱʳᵘ ˢʰⁱⁱⁿᵃ˂'
 
 //*─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─*
 
@@ -225,8 +232,8 @@ const imagenes = [
   "https://i.ibb.co/1x9Wn6B/9a2bcbdd525a94917e94772e5afae3f1-webp.webp",
   "https://i.ibb.co/DHBQvKrk/23157c2110459695b5aa4c0d79b5aa03-webp.webp"
 ]
-const fallbackImage = 'https://i.ibb.co/KpmTLXpR/9253f9fbdd76394ce8333abfd8354907-webp.webp'
-const matchedUrl = 'https://github.com/abrambrito6-svg/mahiru-shiina'
+const fallbackImage = 'https://files.catbox.moe/xh78sz.jpg'
+const matchedUrl = 'https://files.catbox.moe/m9e0e2.jpg'
 
 global.rcanal = async (textoDelMensaje, m) => {
   const randomUrl = imagenes[Math.floor(Math.random() * imagenes.length)] || fallbackImage
@@ -254,7 +261,7 @@ global.rcanal = async (textoDelMensaje, m) => {
       matchedText: matchedUrl,
       canonicalUrl: matchedUrl,
       title: '⏤͟͞ू⃪  ̸̷͢mahiru shiina 𝐁𝐨t͟˚₊·—̳͟͞͞♡̥',
-      description: '꒰  ᑲіᥱᥒ᥎ᥱᥒіძ᥆ ᥲᥣ sᥙ́ρᥱr ᑲ᥆𝗍 ძᥱ ᥕһᥲ𝗍sᥲρρ ꒱',
+      description: '꒰  ᑲіᥱᥒ᥎ᥱᥒіძ᥆ ᥲ ⋆ ᴹᵃʰⁱʳᵘ ˢʰⁱⁱⁿᵃ ꒱',
       previewType: 'shadow',
       jpegThumbnail: rimg,
       contextInfo: {
@@ -266,7 +273,7 @@ global.rcanal = async (textoDelMensaje, m) => {
         forwardingScore: 999,
         forwardedNewsletterMessageInfo: {
           newsletterJid: global.channelRD?.id || '120363427643259597@newsletter',
-          newsletterName: global.channelRD?.name || '𖥔ᰔᩚ⋆｡˚ mahiru shiina | ᴄʜᴀɴɴᴇʟ-ʙᴏᴛ 💫꒱࣭',
+          newsletterName: global.channelRD?.name || '𖥔ᰔᩚ⋆｡˚ mahiru shiina 💫꒱࣭',
           serverMessageId: -1
         }
       }

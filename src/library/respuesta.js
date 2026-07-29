@@ -1,67 +1,39 @@
 const imagenes=[
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/%F0%9F%A4%8D%20(1).jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/%F0%9F%8C%9FRuby%20Hoshino%F0%9F%8C%9F.jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/%F0%9D%97%8B%F0%9D%97%8E%F0%9D%6BB%F0%9D%97%92%20%F0%9D%97%81%F0%9D%97%88%F0%9D%97%8C%F0%9D%97%81%F0%9D%97%82%F0%9D%97%87%F0%9D%97%88.jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/%F0%9D%93%A1%F0%9D%93%BE%F0%9D%93%AB%F0%9D%14%82%20%F0%9D%93%98%F0%9D%93%AC%F0%9D%93%B8%F0%9D%93%B7%F0%9D%93%BC%20%E2%AD%90%F0%9F%92%AB.jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/%F0%9D%91%B9%F0%9D%92%96%F0%9D%92%83%F0%9D%92%9A%20%F0%9D%91%AF%F0%9D%92%90%F0%9D%92%94%F0%9D%92%89%F0%9D%92%8A%F0%9D%92%8F%F0%9D%92%90.jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/%E2%9D%A4.jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/%E2%98%86Hoshino%20Ruby%E2%98%86.jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/%E2%98%85%20!!%20(2).jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/%E2%98%85%20!!%20(1).jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/%CB%9A%20%E0%BC%98%E2%99%A1%20%E2%8B%86%EF%BD%A1%CB%9A%20Hoshino%20Ruby.jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/ruby%20hoshino%20(9).jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/ruby%20hoshino%20(11).jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/_%20(15).jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/_%20(14).jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/_%20(13).jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/Ruby%20hoshino%20%F0%9F%A7%A1.jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/Ruby%20_%20oshi%20no%20ko%20_.jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/Ruby%20Hoshino%20-%20%F0%9F%8C%9F%5BOshi%20no%20Ko%5D%F0%9F%8C%9F%20icons.jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/Ruby%20Hoshino%20(10).jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/Ruby%20Hoshino%20%23oshinokk.jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/Hoshino%20Ruby%20(3).jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/%23oshinoko%20%23%EC%B5%9C%EC%95%A0%EC%9D%98%EC%95%84%EC%9D%B4.jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/%F0%9D%99%8D%F0%9D%99%AA%F0%9D%99%97%F0%9D%99%AE%20%F0%9D%99%83%F0%9D%99%A4%F0%9D%99%A8%F0%9D%99%9D%F0%9D%99%A4%F0%9D%99%9E%F0%9D%99%A3%F0%9D%99%A4.jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/%F0%9F%8E%80%20%E2%8B%AE%20%F0%9D%91%B9%F0%9D%92%96%F0%9D%92%83%F0%9D%92%9A%20%F0%9D%92%8A%F0%9D%92%84%F0%9D%92%90%F0%9D%92%8F.jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/%E2%98%85%20!!%20(3).jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/%E2%9D%A4%EF%B8%8F%F0%9D%91%AF%F0%9D%92%90%F0%9D%92%94%F0%9D%92%89%F0%9D%92%8A%F0%9D%92%8F%F0%9D%92%90%20%F0%9D%91%B9%F0%9D%92%96%F0%9D%92%83%F0%9D%92%9A%E2%9D%A4%EF%B8%8F.jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/%E0%AD%A8%E0%A7%8E.jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/_%20(19).jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/_%20(18).jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/_%20(17).jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/_%20(16).jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/Ruby%20Hoshino%20(16).jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/Ruby%20Hoshino%20(15).jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/Ruby%20Hoshino%20(14).jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/Ruby%20Hoshino%20(13).jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/Ruby%20Hoshino%20(12).jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/Hoshino%20Ruby%20%E2%99%A1.jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/Hoshino%20Ruby%20(4).jpeg",
-"https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/(%F0%9F%8E%80)%20%20%E2%80%A6%20%20%E2%97%9E%20ruby%20%E2%97%9F%20%E2%98%86.jpeg"
+"https://files.catbox.moe/xh78sz.jpg","https://files.catbox.moe/mhzny4.jpg","https://files.catbox.moe/lxcpnm.jpg","https://files.catbox.moe/494lft.jpg","https://files.catbox.moe/p5dm5a.jpg","https://files.catbox.moe/7xkjri.jpg"
 ]
 
 const newsletterJid='120363335626706839@newsletter'
-const newsletterName='𖥔ᰔᩚ⋆｡˚ ꒰🍒 ʀᴜʙʏ-ʜᴏsʜɪɴᴏ | ᴄʜᴀɴɴᴇʟ-ʙᴏᴛ 💫꒱࣭'
-const fallbackImage='https://files.catbox.moe/xr2m6u.jpg'
+const newsletterName='𖥔⋆ ᴹᵃʰⁱʳᵘ ˢʰⁱⁱⁿᵃ꒱࣭'
+const fallbackImage='https://files.catbox.moe/xh78sz.jpg'
 
 const handler=async(type,conn,m,comando)=>{
 const msg={
-rowner:'「 🌌 」 *¡A-Ah! (⁄ ⁄•⁄ω⁄•⁄ ⁄) ᴇsᴛᴀ ғᴜɴᴄɪᴏ́ɴ ᴇs ᴇxᴄʟᴜsɪᴠᴀ ᴘᴀʀᴀ ᴍɪ ᴄʀᴇᴀᴅᴏʀ ᴄᴇʟᴇsᴛɪᴀʟ,* `ᴅɪᴏɴᴇɪʙɪ-sᴀᴍᴀ` *~ 💫*\n\n> 🎀 `sᴏʟᴏ ǫᴜɪᴇɴ ᴍᴇ ᴅɪᴏ ᴠɪᴅᴀ ᴘᴜᴇᴅᴇ ᴜsᴀʀʟᴀ.` ฅ(•ㅅ•❀)ฅ',
-owner:'「 👑 」 *¡Nʏᴀᴀ~! (≧◡≦) sᴏʟᴏ ᴍɪ* `ᴅᴜᴇɴ̃ᴏ ʏ ᴘʀᴏɢʀᴀᴍᴀᴅᴏʀᴇs` *ᴛɪᴇɴᴇɴ ᴘᴇʀᴍɪsᴏ ᴘᴀʀᴀ ᴇᴊᴇᴄᴜᴛᴀʀ ᴇsᴛᴏ~ 💕*',
-mods:'「 🧸 」 *Uɢᴜᴜ~ (,,>﹏<,,) ᴇsᴛᴇ ᴄᴏᴍᴀɴᴅᴏ ᴇs ᴇxᴄʟᴜsɪᴠᴀ ᴘᴀʀᴀ ʟᴏs* `ᴀʏᴜᴅᴀɴᴛᴇs ᴍᴀ́ɢɪᴄᴏs` *ᴅᴇ ʀᴜʙʏ. ✨*',
-premium:'「 💎 」 *¡Eʜʜ~? (o_O) ᴇsᴛᴀ ʜᴀʙɪʟɪᴅᴀᴅ ᴇs sᴏʟᴏ ᴘᴀʀᴀ* `ᴜsᴜᴀʀɪᴏs ᴘʀᴇᴍɪᴜᴍ-ᴅᴇsᴜ` *~ ʟᴏ sɪᴇɴᴛᴏ ᴍᴜᴄʜᴏ.* 🌸',
-group:'「 🐾 」 *¡Oɴɪɪ-ᴄʜᴀɴ! (ง ื▿ ื)ว ᴇsᴛᴀ ғᴜɴᴄɪᴏ́ɴ sᴏ́ʟᴏ ᴘᴜᴇᴅᴇ ᴜsᴀʀsᴇ ᴇɴ* `ɢʀᴜᴘᴏs` *... ¡Iɴᴠɪ́ᴛᴀᴍᴇ ᴀ ᴜɴᴏ!* 🍡',
-private:'「 💌 」 *Sʜʜ~ ( ˘ ³˘)♥︎ ᴜsᴀ ᴇsᴛᴇ ᴄᴏᴍᴀɴᴅᴏ ᴇɴ* `ᴘʀɪᴠᴀᴅᴏ` *ᴄᴏɴᴍɪɢᴏ, ᴘᴏʀғɪs... sᴏʟᴏ ᴛᴜ́ ʏ ʏᴏ 💙.*',
-admin:'「 🛡️ 」 *¡Kʏᴀʜ~! ( Ò﹏Ó) sᴏʟᴏ ʟᴏs* `ᴀᴅᴍɪɴ-sᴇɴᴘᴀɪ` *ᴅᴇʟ ɢʀᴜᴘᴏ ᴘᴜᴇᴅᴇɴ ᴜsᴀʀ ᴇsᴛᴇ ᴄᴏᴍᴀɴᴅᴏ.* 🎀',
-botAdmin:'「 🔧 」 *¡E-ᴇsᴘᴇʀᴀ! (｡•́︿•̀｡)* `ɴᴇᴄᴇsɪᴛᴏ sᴇʀ ᴀᴅᴍɪɴ` *ᴘᴀʀᴀ ʜᴀᴄᴇʀ ᴇsᴏ... ¿ᴍᴇ ᴀʏᴜᴅᴀs ᴀ ᴅᴇsᴀᴛᴀʀ ᴍɪ ᴘᴏᴅᴇʀ?* 💫',
-unreg:'「 🔄 」 *Tu perfil se crea automáticamente.* Si quieres empezar desde cero, usa `/unreg si` para reiniciar tu cuenta.',
-nsfw:'「 🚫 」 *¡B-ʙᴀᴋᴀ! (///￣ ￣///) ᴇʟ ᴄᴏɴᴛᴇɴɪᴅᴏ* `ɴsғᴡ` *ᴇsᴛᴀ́ ᴅᴇsᴀᴄᴛɪᴠᴀᴅᴏ ᴘᴀʀᴀ ᴘʀᴏᴛᴇɢᴇʀ ᴛᴜ ᴘᴜʀᴏ ᴋᴏᴋᴏʀᴏ 💙.*',
-restrict:'「 📵 」 *¡Oᴜʜ~! (￣▽￣*)ゞ ᴇsᴛᴀ ᴏᴘᴄɪᴏ́ɴ ᴇsᴛᴀ́* `ʟɪᴍɪᴛᴀᴅᴀ` *ᴘᴏʀ ᴍɪ ᴄʀᴇᴀᴅᴏʀ.*\n\n> 💌 `ᴄᴏɴᴛᴀᴄᴛᴀ ᴄᴏɴ ᴇ́ʟ sɪ ᴅᴇsᴇᴀs ᴀᴄᴛɪᴠᴀʀʟᴀ.`'
+rowner: '「 🌸 」 𝑫𝒊𝒔𝒄𝒖𝒍𝒑𝒂... 𝒆𝒔𝒕𝒂 𝒇𝒖𝒏𝒄𝒊𝒐́𝒏 𝒆𝒔 𝒆𝒙𝒄𝒍𝒖𝒔𝒊𝒗𝒂 𝒑𝒂𝒓𝒂 𝒎𝒊 𝒄𝒓𝒆𝒂𝒅𝒐𝒓. 𝑵𝒐 𝒑𝒖𝒆𝒅𝒐 𝒑𝒆𝒓𝒎𝒊𝒕𝒊𝒓 𝒒𝒖𝒆 𝒂𝒍𝒈𝒖𝒊𝒆𝒏 𝒎𝒂́𝒔 𝒍𝒂 𝒖𝒔𝒆. (⁠◜⁠‿⁠◝⁠)⁠♡',
+
+owner: '「 🌷 」 𝗟𝗼 𝘀𝗶𝗲𝗻𝘁𝗼... 𝗲𝘀𝘁𝗲 𝗰𝗼𝗺𝗮𝗻𝗱𝗼 𝗲𝘀𝘁𝗮́ 𝗿𝗲𝘀𝗲𝗿𝘃𝗮𝗱𝗼 𝘂́𝗻𝗶𝗰𝗮𝗺𝗲𝗻𝘁𝗲 𝗽𝗮𝗿𝗮 𝗺𝗶 𝗱𝘂𝗲𝗻̃𝗼 𝘆 𝗹𝗼𝘀 𝗱𝗲𝘀𝗮𝗿𝗿𝗼𝗹𝗹𝗮𝗱𝗼𝗿𝗲𝘀. (⁠๑⁠♡⁠⌓⁠♡⁠๑⁠)',
+
+mods: '「 ☁️ 」 𝑷𝒆𝒓𝒅𝒐́𝒏... 𝒔𝒐𝒍𝒐 𝒍𝒐𝒔 𝒎𝒐𝒅𝒆𝒓𝒂𝒅𝒐𝒓𝒆𝒔 𝒂𝒖𝒕𝒐𝒓𝒊𝒛𝒂𝒅𝒐𝒔 𝒑𝒖𝒆𝒅𝒆𝒏 𝒖𝒕𝒊𝒍𝒊𝒛𝒂𝒓 𝒆𝒔𝒕𝒂 𝒇𝒖𝒏𝒄𝒊𝒐́𝒏. (⁠◜⁠‿⁠◝⁠)⁠♡',
+
+premium: '「 💎 」 𝗣𝗮𝗿𝗲𝗰𝗲 𝗾𝘂𝗲 𝗲𝘀𝘁𝗮 𝗳𝘂𝗻𝗰𝗶𝗼́𝗻 𝗲𝘀 𝗲𝘅𝗰𝗹𝘂𝘀𝗶𝘃𝗮 𝗽𝗮𝗿𝗮 𝘂𝘀𝘂𝗮𝗿𝗶𝗼𝘀 𝗣𝗿𝗲𝗺𝗶𝘂𝗺. (⁠๑⁠♡⁠⌓⁠♡⁠๑⁠)',
+
+group: '「 👥 」 𝑬𝒔𝒕𝒆 𝒄𝒐𝒎𝒂𝒏𝒅𝒐 𝒔𝒐𝒍𝒐 𝒇𝒖𝒏𝒄𝒊𝒐𝒏𝒂 𝒅𝒆𝒏𝒕𝒓𝒐 𝒅𝒆 𝒈𝒓𝒖𝒑𝒐𝒔. (⁠◜⁠‿⁠◝⁠)⁠♡',
+
+private: '「 💌 」 𝑷𝒐𝒅𝒓𝒊́𝒂𝒔 𝒖𝒔𝒂𝒓 𝒆𝒔𝒕𝒆 𝒄𝒐𝒎𝒂𝒏𝒅𝒐 𝒆𝒏 𝒑𝒓𝒊𝒗𝒂𝒅𝒐... ♡ (⁠๑⁠♡⁠⌓⁠♡⁠๑⁠)',
+
+admin: '「 🛡️ 」 𝗟𝗼 𝘀𝗶𝗲𝗻𝘁𝗼... 𝘂́𝗻𝗶𝗰𝗮𝗺𝗲𝗻𝘁𝗲 𝗹𝗼𝘀 𝗮𝗱𝗺𝗶𝗻𝗶𝘀𝘁𝗿𝗮𝗱𝗼𝗿𝗲𝘀 𝗽𝘂𝗲𝗱𝗲𝗻 𝘂𝘀𝗮𝗿 𝗲𝘀𝘁𝗼. (⁠@⁠_⁠@⁠)',
+
+botAdmin: '「 ⚙️ 」 𝑵𝒆𝒄𝒆𝒔𝒊𝒕𝒐 𝒔𝒆𝒓 𝒂𝒅𝒎𝒊𝒏𝒊𝒔𝒕𝒓𝒂𝒅𝒐𝒓𝒂 𝒅𝒆𝒍 𝒈𝒓𝒖𝒑𝒐 𝒑𝒂𝒓𝒂 𝒉𝒂𝒄𝒆𝒓 𝒆𝒔𝒐. (⁠◜⁠‿⁠◝⁠)⁠♡',
+
+unreg: '「 📖 」 𝗧𝘂 𝗽𝗲𝗿𝗳𝗶𝗹 𝘀𝗲 𝗰𝗿𝗲𝗮 𝗮𝘂𝘁𝗼𝗺𝗮́𝘁𝗶𝗰𝗮𝗺𝗲𝗻𝘁𝗲. 𝗦𝗶 𝗱𝗲𝘀𝗲𝗮𝘀 𝗿𝗲𝗶𝗻𝗶𝗰𝗶𝗮𝗿𝗹𝗼, 𝘂𝘀𝗮 */unreg si*. (⁠◜⁠‿⁠◝⁠)⁠♡',
+
+nsfw: '「 🚫 」 𝑳𝒐 𝒔𝒊𝒆𝒏𝒕𝒐... 𝒆𝒍 𝒄𝒐𝒏𝒕𝒆𝒏𝒊𝒅𝒐 𝑵𝑺𝑭𝑾 𝒆𝒔𝒕𝒂́ 𝒅𝒆𝒔𝒂𝒄𝒕𝒊𝒗𝒂𝒅𝒐. (⁠•́⁠ ⁠ ⁠‿⁠ ⁠,⁠•̀⁠)',
+
+restrict: '「 🔒 」 𝗘𝘀𝘁𝗮 𝗳𝘂𝗻𝗰𝗶𝗼́𝗻 𝗳𝘂𝗲 𝗿𝗲𝘀𝘁𝗿𝗶𝗻𝗴𝗶𝗱𝗮 𝗽𝗼𝗿 𝗺𝗶 𝗰𝗿𝗲𝗮𝗱𝗼𝗿. (⁠@⁠_⁠@⁠)`'
 }[type]
 
 if(msg){
 const randomUrl=imagenes[Math.floor(Math.random()*imagenes.length)]
-const matchedUrl='https://github.com/Dioneibi-rip'
+const matchedUrl='https://files.catbox.moe/xh78sz.jpg'
 
 let rimg
 try{
@@ -91,7 +63,7 @@ text:`${matchedUrl}\n\n${msg}`,
 matchedText:matchedUrl,
 canonicalUrl:matchedUrl,
 title:'⏤͟͞ू⃪  ̸̷͢𝐑𝐮𝐛y͟ 𝐇𝐨𝐬𝐡in͟ᴏ 𝐁𝐨t͟˚₊·—̳͟͞͞♡̥',
-description:'꒰ 🧺 ᑲіᥱᥒ᥎ᥱᥒіძ᥆ ᥲᥣ sᥙ́ρᥱr ᑲ᥆𝗍 ძᥱ ᥕһᥲ𝗍sᥲρρ ꒱',
+description:'꒰ ᑲіᥱᥒ᥎ᥱᥒіძ᥆ ᥲ⋆ ᴹᵃʰⁱʳᵘ ˢʰⁱⁱⁿᵃ꒱',
 previewType:'shadow',
 jpegThumbnail:rimg,
 contextInfo:{

@@ -15,8 +15,8 @@ const protectedOwners = [
 '526671548329'
 ];
 
-const newsletterJid = '120363335626706839@newsletter';
-const newsletterName = '⏤͟͞ू⃪፝͜⁞⟡『 Ruby-Hoshino-Channel 』࿐⟡';
+const newsletterJid = '120363427643259597@newsletter';
+const newsletterName = '☠︎ 𖤐『 𝐊𝐚𝐧𝐞𝐤𝐢 • 𝐁𝐥𝐚𝐜𝐤 』𖤐';
 
 const handler = async (m, { conn, text, args, usedPrefix, command, participants }) => {
 try {

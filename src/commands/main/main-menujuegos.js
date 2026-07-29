@@ -1,87 +1,114 @@
-
 let handler = async (m, { conn }) => {
 const texto = `
-🎮✨⊹ 𝐂𝐨𝐦𝐚𝐧𝐝𝐨𝐬 𝐝𝐞 𝐣𝐮𝐞𝐠𝐨𝐬 𝐩𝐚𝐫𝐚 𝐣𝐮𝐠𝐚𝐫 𝐜𝐨𝐧 𝐭𝐮𝐬 𝐚𝐦𝐢𝐠𝐨𝐬 🕹️🎲⊹
+𝗠𝗘𝗡𝗨 𝗝𝗨𝗘𝗚𝗢𝗦 (•ө•)♡
 
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#amistad • #amigorandom*
-> ✦ Hacer amigos con un juego.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#chiste*
-> ✦ La bot te cuenta un chiste.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#consejo*
-> ✦ La bot te da un consejo.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#doxeo • #doxear* + <mención>
-> ✦ Simular un doxeo falso.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#facto*
-> ✦ La bot te lanza un facto.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#formarpareja*
-> ✦ Forma una pareja.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#formarpareja5*
-> ✦ Forma 5 parejas diferentes.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#frase*
-> ✦ La bot te da una frase.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#chupalo* + <mención>
-> ✦ Hacer que un usuario te la chupe.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#aplauso* + <mención>
-> ✦ Aplaudirle a alguien.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#marron* + <mención>
-> ✦ Burlarte del color de piel de un usuario.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#suicidar*
-> ✦ Suicídate.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#iq • #iqtest* + <mención>
-> ✦ Calcular el IQ de alguna persona.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#meme*
-> ✦ La bot te envía un meme aleatorio.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#morse*
-> ✦ Convierte un texto a código morse.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#nombreninja*
-> ✦ Busca un nombre ninja aleatorio.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#paja • #pajeame*
-> ✦ La bot te hace una paja.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#personalidad* + <mención>
-> ✦ La bot busca tu personalidad.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#piropo*
-> ✦ Lanza un piropo.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#pregunta*
-> ✦ Hazle una pregunta a la bot.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#ship • #pareja*
-> ✦ La bot te da la probabilidad de enamorarte de una persona.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#sorteo*
-> ✦ Empieza un sorteo.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#top*
-> ✦ Empieza un top de personas.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#ahorcado*
-> ✦ Diviértete jugando al ahorcado con la bot.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#genio*
-> ✦ Comienza una ronda de preguntas con el genio.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#mates • #matematicas*
-> ✦ Responde preguntas de matemáticas para ganar recompensas.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#ppt*
-> ✦ Juega piedra, papel o tijeras con la bot.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#sopa • #buscarpalabra*
-> ✦ Juega al famoso juego de sopa de letras.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#pvp • #suit* + <mención>
-> ✦ Juega un PVP contra otro usuario.
-ᰵ𐇽𑂘⃘ׂ◌࠭᷼🪷⃝⃦̸̷᪶᪶ᩘ★ *#ttt*
-> ✦ Crea una sala de juego.
-╰────︶.︶ ⸙ ͛ ͎ ͛  ︶.︶ ੈ₊˚༅,
+✿ *#amistad • #amigorandom*
+\`hacer amigos con un juego\`
+
+✿ *#chiste*
+\`la bot te cuenta un chiste\`
+
+✿ *#consejo*
+\`la bot te da un consejo\`
+
+✿ *#doxeo • #doxear*
+\`simular un doxeo falso\`
+
+✿ *#facto*
+\`la bot te lanza un facto\`
+
+✿ *#formarpareja*
+\`forma una pareja\`
+
+✿ *#formarpareja5*
+\`forma 5 parejas diferentes\`
+
+✿ *#frase*
+\`la bot te da una frase\`
+
+✿ *#chupalo*
+\`hacer que un usuario te la chupe\`
+
+✿ *#aplauso*
+\`aplaudirle a alguien\`
+
+✿ *#marron*
+\`burlarte del color de piel\`
+
+✿ *#suicidar*
+\`suicidate (broma)\`
+
+✿ *#iq • #iqtest*
+\`calcular el iq de alguien\`
+
+✿ *#meme*
+\`meme aleatorio\`
+
+✿ *#morse*
+\`convierte texto a morse\`
+
+✿ *#nombreninja*
+\`nombre ninja aleatorio\`
+
+✿ *#paja • #pajeame*
+\`la bot te hace una paja\`
+
+✿ *#personalidad*
+\`busca tu personalidad\`
+
+✿ *#piropo*
+\`lanza un piropo\`
+
+✿ *#pregunta*
+\`hazle una pregunta a la bot\`
+
+✿ *#ship • #pareja*
+\`probabilidad de enamorarte\`
+
+✿ *#sorteo*
+\`empieza un sorteo\`
+
+✿ *#top*
+\`top de personas\`
+
+✿ *#ahorcado*
+\`juega al ahorcado\`
+
+✿ *#genio*
+\`ronda de preguntas con el genio\`
+
+✿ *#mates • #matematicas*
+\`matematicas para ganar recompensas\`
+
+✿ *#ppt*
+\`piedra papel o tijeras\`
+
+✿ *#sopa • #buscarpalabra*
+\`sopa de letras\`
+
+✿ *#pvp • #suit*
+\`pvp contra otro usuario\`
+
+✿ *#ttt*
+\`crea sala de juego\`
 `.trim();
 
 await conn.sendMessage(
 m.chat,
 {
-image: { url: 'https://files.catbox.moe/pmyirp.jpeg' },
+image: { url: 'https://files.catbox.moe/xh78sz.jpg' },
 caption: texto,
 contextInfo: {
 mentionedJid: [m.sender],
 isForwarded: true,
 forwardedNewsletterMessageInfo: {
-newsletterJid: '120363335626706839@newsletter',
-newsletterName: '..⃗. 💌 ⌇ ¡Noticias y más de tu idol favorita! ⊹ ִ ּ',
+newsletterJid: '120363427643259597@newsletter',
+newsletterName: '⋆ ᴹᵃʰⁱʳᵘ ˢʰⁱⁱⁿᵃ Channel • ᴗ •',
 serverMessageId: -1,
 },
 },
 },
-{ quoted: fkontak }
+{ quoted: m }
 );
 };
 

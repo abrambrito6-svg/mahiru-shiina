@@ -392,7 +392,7 @@ isInit = false
 return true
 };
 await global.reloadHandler(false)
-global.rutaJadiBot = join(__dirname, '../../RubyJadiBots')
+global.rutaJadiBot = join(process.cwd(), global.jadi || 'MahiruJadiBots')
 function hasValidSubBotCredentials(sessionPath) {
 try {
 const credsPath = join(sessionPath, 'creds.json')
