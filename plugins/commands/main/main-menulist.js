@@ -6,21 +6,18 @@ const menuMediaCache = new WeakMap();
 let menuThumbPromise = null;
 
 const defaultMenu = {
-before: `⋆｡˚ ꒰ ¡𝗛𝗼𝗹𝗮 *%name*! ${ucapan()} ꒱ ˚｡⋆
+before: `⋆˚¡𝗛𝗼𝗹𝗮 *%name*! ${ucapan()} ꒱ ˚｡
+𝘀𝗼𝘆 𝗠𝗮𝗵𝗶𝗿𝘂 ⋆ 𝗻𝗼 𝘀𝗼𝘆 𝘁𝘂 𝗲𝘀𝗽𝗼𝘀𝗮,
+𝗽𝗲𝗿𝗼 𝘀𝗶́ 𝘁𝘂 𝗯𝗼𝘁 𝗳𝗮𝘃𝗼𝗿𝗶𝘁𝗼 (˶ᵔ ᵕ ᵔ˶) > 𝘅𝗱
 
-𝘀𝗼𝘆 𝗠𝗮𝗵𝗶𝗿𝘂 ⋆ 𝗻𝗼 𝘀𝗼𝘆 𝘁𝘂 𝗲𝘀𝗽𝗼𝘀𝗮, 𝗽𝗲𝗿𝗼 𝘀𝗶́ 𝘁𝘂 𝗯𝗼𝘁 𝗳𝗮𝘃𝗼𝗿𝗶𝘁𝗼 (˶ᵔ ᵕ ᵔ˶) > 𝘅𝗱
-
-┏━⊹ ﹅ 𝗗𝗔𝗧𝗢𝗦 𝗗𝗘𝗟 𝗕𝗢𝗧 ﹅ ⊹━┓
-┃ ⋆ 👤 𝗗𝘂𝗲𝗻̃𝗼 › +502 5603 7776
-
-┃ ⋆ 🌐 𝗠𝗼𝗱𝗼 › Público
-
-┃ ⋆ 🧷 𝗠𝘂𝗹𝘁𝗶 𝗗𝗲𝘃𝗶𝗰𝗲 › Sí
-
-┃ ⋆ ⏱️ 𝗔𝗰𝘁𝗶𝘃𝗼 𝗵𝗮𝗰𝗲 › %uptime
-
-┃ ⋆ 👥 𝗨𝘀𝘂𝗮𝗿𝗶𝗼𝘀 › %totalreg
-┗━━━━━━━━━━━━━━━━━┛`.trim(),
+> 🌸 𝗜𝗡𝗙𝗢 𝗗𝗘𝗟 𝗕𝗢𝗧
+> 👑 𝗗𝘂𝗲𝗻̃𝗼 › +502 5603 7776
+> 🌐 𝗠𝗼𝗱𝗼 › Público
+> 📱 𝗠𝘂𝗹𝘁𝗶 𝗗𝗲𝘃𝗶𝗰𝗲 › Sí
+> ⏱️ 𝗨𝗽𝘁𝗶𝗺𝗲 › %uptime
+> 👥 𝗨𝘀𝘂𝗮𝗿𝗶𝗼𝘀 › %totalreg
+> 🟢 𝗡𝗼𝗱𝗲 › %node
+> 📦 𝗩𝗲𝗿𝘀𝗶𝗼́𝗻 › %version┛`.trim(),
 };
 
 let handler = async (m, { conn, usedPrefix, __dirname }) => {
@@ -50,7 +47,7 @@ const media = await getMenuMedia(conn);
 let sections = [{
 title: "ʚ 𝗠𝗘𝗡𝗨𝗦 𝗗𝗘 𝗞𝗔𝗡𝗘𝗞𝗜 ɞ",
 rows: [
-{ title: "᭝ 𝗠𝗘𝗡𝗨 𝗖𝗢𝗠𝗣𝗟𝗘𝗧𝗢", description: "lista completa de todos los comandos", id: `${prefix}menuall` },
+{ title: "", description: "", id: `${prefix}menuall` },
 { title: "᭝ 𝗠𝗘𝗡𝗨 𝗗𝗘𝗦𝗖𝗔𝗥𝗚𝗔𝗦", description: "musica, video, tiktok, ig, fb y mas", id: `${prefix}menudescargas` },
 { title: "᭝ 𝗠𝗘𝗡𝗨 𝗘𝗖𝗢𝗡𝗢𝗠𝗜𝗔", description: "rpg, economia, mina, caza y aventura", id: `${prefix}menueconomia` },
 { title: "᭝ 𝗠𝗘𝗡𝗨 𝗚𝗔𝗖𝗛𝗔", description: "gacha, roll y coleccion de waifus", id: `${prefix}menugacha` },
@@ -67,10 +64,9 @@ rows: [
 
 let bodyText = `
  ࣪𝗜𝖭𝖥𝖮˚
-─━━━━┉❈⏤͟͟͞͞★͟❈┉━━━━─
-ი ̯ ✦̸̶ *𝖭𝖮𝖬𝖡𝖱𝖤*: %name
-─━━━━┉❈⏤͟͟͞͞★͟❈┉━━━━─
-ი ̯ ̸̶✦ *𝖤𝖷p:* %exp
+
+𝗘𝗹𝗶𝗷𝗲 𝘆 𝘀𝗲𝗹𝗲𝗰𝗰𝗶𝗼𝗻𝗮 𝗹𝗮𝘀 𝗰𝗮𝘁𝗲𝗴𝗼𝗿í𝗮𝘀 𝗮𝗯𝗮𝗷𝗼 𝗾𝘂𝗲 𝗾𝘂𝗶𝗲𝗿𝗲𝘀 𝘃𝗲𝗿
+👇🏻
 ─━━━━┉━━━─`;
 
 bodyText = bodyText.replace(/%name/g, name)
@@ -177,9 +173,9 @@ async function getMenuMedia(conn) {
   // Revisar caché (ahora es un Map por JID, no WeakMap por objeto conn)
   const cached = global._menuMediaCache.get(botJid)
   if (cached) return cached
-
+ 
   // Si existe un banner personalizado guardado por #setbanner, usarlo
-  const BANNERS_DIR = path.join(process.cwd(), 'src', 'banners')
+  const BANNERS_DIR = path.join(process.cwd(), 'plugins', 'banners')
   const safeJid = botJid.replace(/[^a-z0-9]/gi, '_')
   const bannerPath = path.join(BANNERS_DIR, `${safeJid}.jpg`)
 

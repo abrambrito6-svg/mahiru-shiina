@@ -3,7 +3,7 @@ import chalk from 'chalk'
 import { fileURLToPath } from 'url'
 import fs from 'fs'
 import cheerio from 'cheerio'
-import axios from './src/library/http.js'
+import axios from './plugins/library/http.js'
 import moment from 'moment-timezone'
 
 //*─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─*
@@ -15,10 +15,15 @@ global.botNumber = ''
 global.owner = [
   // <-- Número @s.whatsapp.net -->
   ['50256037776', '✦ 𝐌𝐚𝐡𝐢𝐫𝐮 𝐒𝐡𝐢𝐢𝐧𝐚 ✦', true],
+    
+ ['50244765267', 'mahiru', true],
 
   // <-- Número @lid -->
-  ['50256037776', 'Mahiru Shiina', true]
+  ['50256037776', 'Mahiru Shiina', true],
+    
+['50244765267', 'shiina', true]
 ]
+
 //*─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─*
 
 global.github = {
@@ -82,7 +87,7 @@ global.textbot = '⏤͟͞ू⃪🌸 𝐌𝐚𝐡𝐢𝐫𝐮 • 𝐒𝐡𝐢�
 global.etiqueta = 'ˑ 𓈒 𐔌 𝐌𝐚𝐡𝐢𝐫𝐮 • 𝐒𝐡𝐢𝐢𝐧𝐚 𐦯'
 //*─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─*
 
-global.catalogo = fs.readFileSync('./src/catalogo.jpg')
+global.catalogo = fs.readFileSync('./plugins/catalogo.jpg')
 
 //*─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─*
 

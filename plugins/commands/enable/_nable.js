@@ -348,7 +348,7 @@ replyText = `❌ *${toFancyText(`Se ha desactivado la función`)}: ${toFancyText
 
 let fkontak = null;
 try {
-const res = await fetch('https://i.postimg.cc/nhdkndD6/pngtree-yellow-bell-ringing-with-sound-waves-png-image-20687908.png');
+const res = await fetch('https://files.catbox.moe/oxsehv.jpg');
 if (!res.ok) throw new Error(`Failed to fetch image: ${res.statusText}`);
 const thumb2 = Buffer.from(await res.arrayBuffer());
 fkontak = {

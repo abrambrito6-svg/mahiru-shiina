@@ -37,7 +37,7 @@ cachedPluginSize = pluginSize;
 
 async function getUnknownCommandThumbnail() {
 if (!thumbnailPromise) {
-thumbnailPromise = fetch('https://i.postimg.cc/d0DPFp3R/5a8d323a071395fcdab8465e510c749c-2025-11-17T213332-475.jpg')
+thumbnailPromise = fetch('https://files.catbox.moe/xh78sz.jpg')
 .then((res) => (res.ok ? res.arrayBuffer() : null))
 .then((buf) => (buf ? Buffer.from(buf) : null))
 .catch(() => null);

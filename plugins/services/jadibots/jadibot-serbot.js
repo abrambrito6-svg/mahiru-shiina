@@ -308,11 +308,11 @@ let pathRubyJadiBot = (await pathExists(newPathRubyJadiBot)) || !(await pathExis
 const existingById = activeConns.find(c => (c?.subBotId === id || c?.subBotJid === subBotJid) && [ws.OPEN, ws.CONNECTING].includes(c?.ws?.socket?.readyState))
 const activeState = getSubBotConnectionState(id)
 if (existingById || ['connecting', 'online', 'reconnecting'].includes(activeState?.status) || await pathExists(pathRubyJadiBot)) {
-await conn.reply(m.chat, '♻️ Detecté una sesión previa de Sub-Bot. La cerraré y borraré para generar un código nuevo.', m).catch(() => {})
+await conn.reply(m.chat, '🪴Detecté una sesión previa de Sub-Bot. La cerraré y borraré para generar un código nuevo.', m).catch(() => {})
 await cleanupExistingSubBotForPairing({ id, jid: subBotJid, sessionPath: pathRubyJadiBot })
 }
 let time = global.db.getUser(m.sender).Subs + 120000
-if (new Date - global.db.getUser(m.sender).Subs < 120000) return conn.reply(m.chat, `🌟 Debes esperar ${msToTime(time - new Date())} para volver a vincular un *Sub-Bot.*`, m)
+if (new Date - global.db.getUser(m.sender).Subs < 120000) return conn.reply(m.chat, `✧ Debes esperar ${msToTime(time - new Date())} para volver a vincular un *Sub-Bot.*`, m)
 setSubBotConnectionState(id, 'connecting', { jid: subBotJid, path: pathRubyJadiBot })
 if (!await pathExists(pathRubyJadiBot)){
 await fs.promises.mkdir(pathRubyJadiBot, { recursive: true })
@@ -354,7 +354,7 @@ await fs.promises.mkdir(pathRubyJadiBot, { recursive: true })}
 try {
 args[0] && args[0] != undefined ? await fs.promises.writeFile(pathCreds, JSON.stringify(JSON.parse(Buffer.from(args[0], "base64").toString("utf-8")), null, '\t')) : ""
 } catch (e) {
-conn.reply(m.chat, `🌺 Use correctamente el comando » ${usedPrefix + command} code`, m)
+conn.reply(m.chat, ` usaa correctamente el comando » ${usedPrefix + command} code`, m)
 return
 return false;
 }
@@ -579,7 +579,7 @@ text: [
 ].join('\n')
 }),
 footer: proto.Message.InteractiveMessage.Footer.create({
-text: "🌸 𝖤𝗌𝗍𝖾 𝖼𝗈́𝖽𝗂𝗀𝗈 𝖾𝗑𝗉𝗂𝗋⍺𝗋⍺́ 𝖾𝗇 𝟦𝟧 𝗌𝖾𝗀𝗎𝗇𝖽𝗈𝗌... ✨"
+text: "✦ 𝖤𝗌𝗍𝖾 𝖼𝗈́𝖽𝗂𝗀𝗈 𝖾𝗑𝗉𝗂𝗋⍺𝗋⍺́ 𝖾𝗇 𝟦𝟧 𝗌𝖾𝗀𝗎𝗇𝖽𝗈𝗌... 🌽"
 }),
 header: proto.Message.InteractiveMessage.Header.create({
 hasMediaAttachment: true,
@@ -589,7 +589,7 @@ nativeFlowMessage: proto.Message.InteractiveMessage.NativeFlowMessage.fromObject
 buttons: [{
 name: "cta_copy",
 buttonParamsJson: JSON.stringify({
-display_text: "🌸 𝖢𝗈𝗉𝗂⍺𝗋 𝖢𝗈́𝖽𝗂𝗀𝗈",
+display_text: "🪅 𝖢𝗈𝗉𝗂⍺𝗋 𝖢𝗈́𝖽𝗂𝗀𝗈",
 copy_code: rawCode
 })
 }]

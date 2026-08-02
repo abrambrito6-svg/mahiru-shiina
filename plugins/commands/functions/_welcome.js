@@ -52,7 +52,7 @@ if (!userId) continue;
 const targetJid = normalizeMentionJid(userId) || normalizeMentionJid(m.sender)
 if (!targetJid) continue
 try {
-const pp = await conn.profilePictureUrl(targetJid, 'image').catch(() => 'https://i.pinimg.com/736x/40/5a/17/405a170d05df4de50e01e8c5cd2a7250.jpg')
+const pp = await conn.profilePictureUrl(targetJid, 'image').catch(() => 'https://files.catbox.moe/xh78sz.jpg')
 const username = mentionLabel(targetJid)
 const groupName = groupMetadata?.subject || 'este grupo'
 const desc = groupMetadata?.desc?.toString() || 'Sin descripción'
@@ -66,7 +66,7 @@ text = chat.welcomeText.replace(/@user/g, username).replace(/@subject/g, groupNa
 text = `
 ︶᮫໋۪۪᷼͡⏝᜔໋〫᷑ׄ♡᜔ׅ𝆬۟┅᮫໋ׅׄ᪲︶᮫᜔ׅᷭ͡⏝᮫᜔〪ׅ〫𝆬⢥ֶ𝆬✿۪۪𝆬֟🍒̷̸᩠〪۪۪〫〫〫ᷭ✿ֶ〫𝆬⡬᮫〪ׅׄ⏝᮫໋〪ׅ〫𝆬ׄ͡︶᜔ׄ┅᮫۪۪᪲
 
-✿ ㅤ ׄㅤ 🪷̸ㅤ ˒˓ㅤ 𓏸̶ ㅤ ׄ   ✿
+✿ ㅤ ׄㅤ ㅤ ˒˓ㅤ 𓏸̶ ㅤ ׄ   ✿
 \`\`\`WELCOME TOO\`\`\`
 
 *${toFancy("_͜𐨎݃🙀 ᩬᩬ̷̸໋  𐇽֟፝͝▱ֺּUsuario ̷̸̸̷ׁ່֢݁ᮢ▭ᮬ─")}* ${username}

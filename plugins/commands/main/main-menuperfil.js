@@ -54,7 +54,7 @@ const texto = `
 ╰━━━━━━━━━━━━━━━━━━⬣
 `.trim()
 
-const banner = 'https://files.catbox.moe/4pqyzv.jpg'
+const banner = 'https://files.catbox.moe/xh78sz.jpg'
 const link = 'https://whatsapp.com/channel/0029Vb6XXXXXXXX'
 
 await conn.sendMessage(
