@@ -6,25 +6,28 @@ import cheerio from 'cheerio'
 import axios from './plugins/library/http.js'
 import moment from 'moment-timezone'
 
+
 //*─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─*
+
+//BETA: Si quiere evitar escribir el número que será bot en la consola, agregué desde aquí entonces:
+//Sólo aplica para opción 2 (ser bot con código  de texto de 8 digitos)
 
 global.botNumber = ''
 
-//*─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─*
+
 
 global.owner = [
-  // <-- Número @s.whatsapp.net -->
   ['50256037776', '✦ 𝐌𝐚𝐡𝐢𝐫𝐮 𝐒𝐡𝐢𝐢𝐧𝐚 ✦', true],
     
  ['50244765267', 'mahiru', true],
 
-  // <-- Número @lid -->
+ 
   ['50256037776', 'Mahiru Shiina', true],
     
 ['50244765267', 'shiina', true]
 ]
 
-//*─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─*
+
 
 global.github = {
   user: 'abrambrito6-svg',
@@ -37,7 +40,6 @@ global.mods = []
 global.suittag = ['50244765267']
 global.prems = []
 
-//*─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─*
 
 global.libreria = 'Baileys'
 global.baileys = 'V 7.x.x'
@@ -61,7 +63,7 @@ global.baileysSocketConfig = {
   defaultQueryTimeoutMs: 30000
 }
 
-// Límites de concurrencia y anti-spam interno para proteger el Event Loop bajo ráfagas.
+// código creado por GATA BOT 
 global.messageQueueMaxConcurrency = Number(process.env.MESSAGE_QUEUE_MAX_CONCURRENCY || 8)
 global.messageQueueMaxUserQueue = Number(process.env.MESSAGE_QUEUE_MAX_USER_QUEUE || 100)
 global.messageQueueMaxTotalQueue = Number(process.env.MESSAGE_QUEUE_MAX_TOTAL_QUEUE || 3000)
@@ -70,7 +72,7 @@ global.messageQueueUserRateMax = Number(process.env.MESSAGE_QUEUE_USER_RATE_MAX 
 global.messageQueueChatRateWindowMs = Number(process.env.MESSAGE_QUEUE_CHAT_RATE_WINDOW_MS || 10000)
 global.messageQueueChatRateMax = Number(process.env.MESSAGE_QUEUE_CHAT_RATE_MAX || 40)
 
-//*─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─*
+//*código creado por nagi 2020
 
 global.packname = '⏤͟͞ू⃪🌸 𝐌𝐚𝐡𝐢𝐫𝐮 • 𝐒𝐡𝐢𝐢𝐧𝐚 ૮(˶ᵔᵕᵔ˶)ა'
 
@@ -85,11 +87,11 @@ global.dev = '⌬ Modified by Navi ⚙️'
 global.textbot = '⏤͟͞ू⃪🌸 𝐌𝐚𝐡𝐢𝐫𝐮 • 𝐒𝐡𝐢𝐢𝐧𝐚 ✦ 𝗣𝗼𝘄𝗲𝗿𝗲𝗱 𝗕𝘆 Abram'
 
 global.etiqueta = 'ˑ 𓈒 𐔌 𝐌𝐚𝐡𝐢𝐫𝐮 • 𝐒𝐡𝐢𝐢𝐧𝐚 𐦯'
-//*─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─*
+
 
 global.catalogo = fs.readFileSync('./plugins/catalogo.jpg')
 
-//*─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─*
+
 
 global.gp1 = 'https://chat.whatsapp.com/G0AsF8GHN4O1yH9rR3cNkf'
 global.comunidad1 = 'https://chat.whatsapp.com/G2MOAkvHkYO4DXSRsLINa0'
@@ -99,7 +101,7 @@ global.correo = 'Kaelnavi@gmail.com'
 global.ch = {
   ch1: '120363427643259597@newsletter'
 }
-//*─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─⭒─ׄ─ׅ─ׄ─*
+//*créditos para The Carlos 
 
 global.estilo = { key: { fromMe: false, participant: `0@s.whatsapp.net`, ...(false ? { remoteJid: "5219992095479-1625305606@g.us" } : {}) }, message: { orderMessage: { itemCount : -999999, status: 1, surface : 1, message: packname, orderTitle: 'Bang', thumbnail: catalogo, sellerJid: '0@s.whatsapp.net'}}}
 

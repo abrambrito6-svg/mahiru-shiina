@@ -1,8 +1,592 @@
 process.env['NODE_TLS_REJECT_UNAUTHORIZED'] = '0'
+import { createRequire } from 'module'
+import { fileURLToPath, pathToFileURL } from 'url'
+import { platform } from 'process'
+import { watchFile, unwatchFile, readdirSync, statSync, unlinkSync, existsSync, mkdirSync, rmSync, watch, readFileSync } from 'fs'
+import { readdir, readFile, access } from 'fs/promises'
+import * as ws from 'ws'
+import path, { join, dirname } from 'path'
+import yargs from 'yargs'
+import { spawn } from 'child_process'
+import lodash from 'lodash'
+import chalk from 'chalk'
+import syntaxerror from 'syntax-error'
+import { tmpdir } from 'os'
+import { format } from 'util'
+import pino from 'pino'
+import { Boom } from '@hapi/boom'
+import { makeWASocket, protoType, serialize, SimpleSocketService } from './plugins/library/simple.js'
+import { useOptimizedAuthState, createManagerDatabase } from './plugins/library/sqliteAuthState.js'
+import { initializeDatabase } from './plugins/library/database.js'
+import store from './plugins/library/store.js'
+import readline, { createInterface } from 'readline'
+import { EventEmitter } from 'events'
 
+function loadEnvFile(file = '.env') {
 try {
-  await import('./plugins/bootstrap/app.js')
-} catch (error) {
-  console.error(error)
-  process.exit(1)
+const source = readFileSync(file, 'utf8')
+for (const line of source.split(/\r?\n/)) {
+const match = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)?\s*$/)
+if (!match || process.env[match[1]] !== undefined) continue
+let value = match[2] || ''
+if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) value = value.slice(1, -1)
+process.env[match[1]] = value.replace(/\\n/g, '\n')
 }
+} catch {}
+}
+
+loadEnvFile()
+import { attachSessionState, createMessageRetryCache } from './plugins/core/session-manager.js'
+import { alignSocketTelemetry, getStandardBrowserProfile } from './plugins/core/socket-telemetry.js'
+import { rebuildCommandsMap, registerPluginCommands, unregisterPluginCommands } from './plugins/router/handler-utils.js'
+import { startMediaWorker, setMediaQueueConnection, closeMediaQueue } from './plugins/library/queue.js'
+EventEmitter.defaultMaxListeners = 100
+const baileysModule = await import('@whiskeysockets/baileys')
+global.baileys = baileysModule
+global.Baileys = baileysModule
+const { proto } = baileysModule.default
+const { DisconnectReason, fetchLatestBaileysVersion, makeCacheableSignalKeyStore, jidNormalizedUser, Browsers } = baileysModule
+const { CONNECTING } = ws
+global.__filename = function filename(pathURL = import.meta.url, rmPrefix = platform !== 'win32') { return rmPrefix ? /file:\/\/\//.test(pathURL) ? fileURLToPath(pathURL) : pathURL : pathToFileURL(pathURL).toString(); };
+global.__dirname = function dirname(pathURL) { return path.dirname(global.__filename(pathURL, true)) };
+global.__require = function createLocalRequire(dir = import.meta.url) { return createRequire(dir) }
+await import('./settings.js')
+global.timestamp = {start: new Date}
+const __dirname = global.__dirname(import.meta.url)
+global.opts = new Object(yargs(process.argv.slice(2)).exitProcess(false).parse())
+global.__bannerShown = false
+global.prefix = new RegExp('^[#/!.]')
+mkdirSync(join(process.cwd(), 'tmp'), { recursive: true })
+global.db = await initializeDatabase(opts['db'] || './src/database/database.sqlite')
+global.DATABASE = global.db
+let databaseShutdownStarted = false
+global.authCredsFlushers ||= new Set()
+const { RubyJadiBot } = await import('./plugins/services/jadibots/jadibot-serbot.js')
+function createDebouncedSaveCreds(saveCreds, delayMs = 4000) {
+let timer
+let pending = false
+let running = Promise.resolve()
+const flush = () => {
+if (timer) {
+clearTimeout(timer)
+timer = undefined
+}
+if (!pending) return running
+pending = false
+running = running.then(() => saveCreds()).catch(console.error)
+return running
+}
+const debounced = () => {
+pending = true
+if (timer) clearTimeout(timer)
+timer = setTimeout(flush, delayMs)
+timer.unref?.()
+return running
+}
+debounced.flush = flush
+return debounced
+}
+const bannerASCII = chalk.bold.hex('#FF0080')(`
+────────────█───────────────█
+────────────██─────────────██
+─────────────███████████████
+────────────█████████████████
+───────────███████████████████
+──────────████──█████████──████
+─────────███████████████████████
+────────█████████████████████████
+────────█████████████████████████
+───███──▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒──███
+──█████─█████████████████████████─█████
+──█████─████████████████──███████─█████
+──█████─██████────────█──█────███─█████
+──█████─█████─▓▓▓▓▓▓▓█──█▓▓─▓─███─█████
+──█████─███─█─▓▓▓▓▓▓█──█▓▓─▓▓─███─█████
+──█████─██──█─▓▓▓▓▓█──█▓▓─▓▓▓─███─█████
+──█████─███─█─▓▓▓▓█──█▓▓─▓▓▓▓─███─█████
+──█████─█████────█──█─────────███─█████
+──█████─█████████──██████████████─█████
+───███──████████──███████████████──███
+────────█████████████████████████
+─────────███████████████████████
+──────────█████████████████████
+─────────────██████───██████
+─────────────██████───██████
+─────────────██████───██████
+─────────────██████───██████
+──────────────████─────████
+`)
+const showBanner = () => {
+if (global.__bannerShown) return
+global.__bannerShown = true
+console.clear()
+console.log(bannerASCII)
+console.log(chalk.bold.hex('#FF66C4')('《✧》Carpeta del BOT asido creado exitosamente   🪴 “Evita enviar mensajes por 2 sgds WhatsApp puede llegar a mandar tu número a revisión” ︵ ࣪'))
+console.log(chalk.bold.hex('#9900ff')('୨୧ㅤ۫ 🌲BOT conectado... .ᐟ'))
+}
+showBanner()
+global.loadDatabase = async function loadDatabase() {
+if (global.db.READ) return new Promise((resolve,reject)=>{
+const startedAt=Date.now()
+const poll=()=>{
+if(!global.db.READ)return resolve(global.db.data==null?global.loadDatabase():global.db.data)
+if(Date.now()-startedAt>30000)return reject(new Error('Timeout esperando lectura de base de datos'))
+const timer=setTimeout(poll,1000)
+timer.unref?.()
+}
+poll()
+})
+if (global.db.data !== null) {
+  global.db.chain ||= global.db.data
+  return global.db.data
+}
+global.db.READ = true
+await global.db.read().catch(console.error)
+global.db.READ = null
+global.db.data = { users: {}, chats: {}, stats: {}, msgs: {}, sticker: {}, settings: {}, ...(global.db.data || {}) }
+global.db.chain = global.db.data
+return global.db.data
+}
+global.saveDatabase = async function saveDatabase() {
+if (!global.db) return false
+if (global.db.READ) await global.loadDatabase()
+if (typeof global.db.forceSave === 'function') await global.db.forceSave()
+else if (typeof global.db.write === 'function') await global.db.write()
+else if (typeof global.db.flush === 'function') await global.db.flush()
+return true
+}
+await loadDatabase()
+const databaseAutosaveInterval = setInterval(async () => {
+try {
+await global.saveDatabase()
+} catch (error) {
+console.error(error)
+}
+}, 60000)
+databaseAutosaveInterval.unref?.()
+async function shutdownDatabaseAndExit(code, error) {
+if (databaseShutdownStarted) return
+databaseShutdownStarted = true
+if (error) console.error(error)
+try {
+clearInterval(databaseAutosaveInterval)
+await Promise.all([...global.authCredsFlushers].map(flush => flush()))
+await global.saveDatabase()
+await closeMediaQueue()
+await store.closeStore?.()
+if (typeof global.db?.close === 'function') await global.db.close()
+} catch (saveError) {
+console.error(saveError)
+code = 1
+}
+process.exit(code)
+}
+process.once('SIGINT', () => shutdownDatabaseAndExit(0))
+process.once('SIGTERM', () => shutdownDatabaseAndExit(0))
+process.once('SIGHUP', () => shutdownDatabaseAndExit(0))
+protoType()
+serialize()
+const { state, saveCreds } = await useOptimizedAuthState(`./${global.Rubysessions}`, { dbName: 'auth.db', cleanOldFiles: true, sessionId: 'main' })
+const debouncedSaveCreds = createDebouncedSaveCreds(() => saveCreds.call(global.conn, true))
+global.authCredsFlushers.add(debouncedSaveCreds.flush)
+global.authManagerDb = createManagerDatabase({ dbPath: `./${global.Rubysessions}/system.db`, tableName: 'bot_registry' })
+const msgRetryCounterMap = (MessageRetryMap) => { };
+const msgRetryCounterCache = createMessageRetryCache()
+const { version } = await fetchLatestBaileysVersion();
+let phoneNumber = global.botNumber
+const methodCodeQR = process.argv.includes("qr")
+const methodCode = !!phoneNumber || process.argv.includes("code")
+const MethodMobile = process.argv.includes("mobile")
+const rl = readline.createInterface({ input: process.stdin, output: process.stdout })
+const question = (texto) => { rl.clearLine(rl.input, 0); return new Promise((resolver) => { rl.question(texto, (respuesta) => { rl.clearLine(rl.input, 0); resolver(respuesta.trim()) }) }) }
+let opcion
+if (methodCodeQR) { opcion = '1' }
+if (!methodCodeQR && !methodCode && !state.creds?.registered) {
+const lineM = '━'.repeat(45)
+do {
+showBanner()
+opcion = await question(chalk.bold.magentaBright(`
+╭━━${lineM}━━╮
+┃ ${chalk.bold.magentaBright('╭─────────────── 🌸 ───────────────╮')}
+┃ ${chalk.bold.white('           𝗠𝗔𝗛𝗜𝗥𝗨 • 𝗦𝗛𝗜𝗜𝗡𝗔 𝗠𝗗')}
+┃ ${chalk.bold.magentaBright('╰──────────────────────────────────╯')}
+┃
+┃ ${chalk.bold.cyan('✨ ¡Bienvenido!')}
+┃ ${chalk.white('Selecciona cómo deseas vincular el bot')}
+┃
+┃ ${chalk.bold.yellow('📷 ①')} ${chalk.white('Escanear código QR')}
+┃ ${chalk.bold.green('🔑 ②')} ${chalk.white('Vincular con código de 8 dígitos')}
+┃
+┃ ${chalk.gray('💡 Escribe 1 o 2 y presiona Enter')}
+╰━━${lineM}━━╯
+${chalk.bold.magentaBright('➜ ')}`))
+if (!/^[1-2]$/.test(opcion)) {
+console.log(chalk.red.bold(`❌ OPCIÓN INVÁLIDA. POR FAVOR ELIJA 1 O 2.`));
+await new Promise(resolve => setTimeout(resolve, 1500));
+}
+} while (opcion !== '1' && opcion !== '2' || state.creds?.registered)
+}
+const RECONNECT_REASONS = new Set([DisconnectReason.connectionLost, DisconnectReason.connectionClosed, DisconnectReason.restartRequired, DisconnectReason.connectionReplaced, 408, 428, 429])
+const DISCONNECT_AUTH_STATUS = new Set([401, 403, DisconnectReason.loggedOut])
+const RECONNECT_BASE_DELAY_MS = 5000
+const RECONNECT_MAX_DELAY_MS = 60000
+let reconnectAttempt = 0
+const socketCfg = global.baileysSocketConfig || {}
+let connectionOptions = {
+logger: pino({ level: 'silent' }),
+printQRInTerminal: opcion == '1' ? true : methodCodeQR ? true : false,
+mobile: MethodMobile,
+browser: getStandardBrowserProfile(),
+auth: { creds: state.creds, keys: makeCacheableSignalKeyStore(state.keys, pino({ level: "fatal" }).child({ level: "fatal" })), },
+markOnlineOnConnect: socketCfg.markOnlineOnConnect ?? false,
+generateHighQualityLinkPreview: socketCfg.generateHighQualityLinkPreview ?? false,
+getMessage: async (clave) => { const jid = jidNormalizedUser(clave.remoteJid); const msg = await store.loadMessage(jid, clave.id); return msg?.message },
+msgRetryCounterCache,
+msgRetryCounterMap,
+defaultQueryTimeoutMs: socketCfg.defaultQueryTimeoutMs ?? 60000,
+version,
+syncFullHistory: socketCfg.syncFullHistory ?? false,
+shouldSyncHistoryMessage: socketCfg.shouldSyncHistoryMessage ?? (() => false),
+fireInitQueries: socketCfg.fireInitQueries ?? false,
+emitOwnEvents: socketCfg.emitOwnEvents ?? false,
+connectTimeoutMs: socketCfg.connectTimeoutMs ?? 30000,
+keepAliveIntervalMs: socketCfg.keepAliveIntervalMs ?? 30000,
+retryRequestDelayMs: socketCfg.retryRequestDelayMs ?? 3000,
+shouldReconnect: ({ statusCode }) => !DISCONNECT_AUTH_STATUS.has(statusCode) && (RECONNECT_REASONS.has(statusCode) || statusCode !== DisconnectReason.loggedOut)
+}
+connectionOptions = alignSocketTelemetry(connectionOptions, { version })
+const pairingRequested = !state.creds?.registered && (opcion === '2' || methodCode)
+global.conn = await makeWASocket(connectionOptions, { skipStoreBind: pairingRequested });
+setMediaQueueConnection(global.conn)
+startMediaWorker(global.conn)
+attachSessionState(global.conn, { id: 'primary', type: 'standard', path: global.Rubysessions })
+let conn = global.conn
+conn.isInit = false;
+conn.well = false;
+if (!state.creds?.registered) {
+if (opcion === '2' || methodCode) {
+opcion = '2'
+if (!conn.authState.creds.registered) {
+let addNumber
+if (!!phoneNumber) { addNumber = phoneNumber.replace(/[^0-9]/g, '') } else {
+do {
+phoneNumber = await question(chalk.bold.hex('#A020F0')(`\n📞 INGRESE SU NÚMERO DE WHATSAPP\n${chalk.white('Ejemplo: 50256xxxx')}\n${chalk.yellow('➜ ')}`));
+phoneNumber = phoneNumber.replace(/\D/g, '');
+if (!phoneNumber.startsWith('+')) { phoneNumber = `+${phoneNumber}` }
+} while (!await isValidPhoneNumber(phoneNumber))
+rl.close()
+addNumber = phoneNumber.replace(/\D/g, '')
+setTimeout(async () => {
+let codeBot = await conn.requestPairingCode(addNumber);
+codeBot = codeBot?.match(/.{1,4}/g)?.join("-") || codeBot;
+console.log(chalk.bold.white(' Codigo : ') + chalk.bold.bgMagenta(` ${codeBot} `))
+}, 3000)
+}
+}
+}
+}
+let reconnectTimer
+function cleanupTransientSessionState(sessionPath = `./${global.Rubysessions}`) {
+try {
+if (!existsSync(sessionPath)) return
+for (const file of readdirSync(sessionPath)) {
+const filePath = join(sessionPath, file)
+if (/^(pre-key-|sender-key-|app-state-sync-key-|session-)/.test(file)) {
+try { rmSync(filePath, { recursive: true, force: true }) } catch {}
+}
+}
+} catch (error) {
+console.error('《✧》Error limpiando estado transitorio de sesión:', error)
+}
+}
+async function connectionUpdate(update) {
+const { connection, lastDisconnect, isNewLogin, qr, reconnectDelayMs } = update
+global.stopped = connection
+if (isNewLogin) conn.isInit = true
+if (global.db.data == null) loadDatabase()
+if ((qr && opcion === '1') || methodCodeQR) {
+console.log(chalk.hex('#FF66C4')('《✧》Escanea este codigo QR aqui  ࣪'))
+}
+if (connection === 'open') {
+if (pairingRequested && !conn.baileysStore) {
+try { conn = global.conn = SimpleSocketService.attachStore(conn) } catch (error) { console.error(error) }
+}
+conn.__groupEventStartedAt = Date.now()
+conn.__groupEventReadyAt = conn.__groupEventStartedAt + 15_000
+reconnectAttempt = 0
+if (reconnectTimer) {
+clearTimeout(reconnectTimer)
+reconnectTimer = undefined
+}
+console.log('\n')
+console.log(chalk.bold.hex('#00FF00')('《✧》Bot inciciado exitosamente...'))
+console.log('\n')
+}
+if (connection === 'close') {
+const statusCode = (lastDisconnect?.error)?.output?.statusCode || (lastDisconnect?.error)?.statusCode || DisconnectReason.connectionClosed
+const show = (color, text, icon) => console.log(`${icon} ${color(text)}`)
+if (DISCONNECT_AUTH_STATUS.has(statusCode)) {
+show(chalk.red, `《✧ sección eliminada  ${statusCode}. Por favor elimina la sección ${global.MahiruSessions} Y escanear nuevamente.`, '🌲')
+return
+}
+const shouldReconnect = RECONNECT_REASONS.has(statusCode) || update.shouldReconnect !== false
+if (!shouldReconnect) {
+show(chalk.red, `❓ Error desconocido: ${statusCode}. Cerrando proceso para evitar socket de error.`, '❀')
+await shutdownDatabaseAndExit(1, lastDisconnect?.error || new Error(`Baileys close sin reconexión: ${statusCode}`))
+return
+}
+if (reconnectTimer) return
+if ([408, 428, 429].includes(Number(statusCode))) cleanupTransientSessionState()
+const rateLimitDelay = [429, 503].includes(Number(statusCode)) ? 30000 : 0
+const exponentialDelay = Math.max(rateLimitDelay, RECONNECT_BASE_DELAY_MS * (2 ** reconnectAttempt))
+const jitter = Math.floor(Math.random() * 1000)
+const reconnectDelay = Math.min(Math.max(reconnectDelayMs || 0, exponentialDelay + jitter), RECONNECT_MAX_DELAY_MS)
+reconnectAttempt += 1
+show(chalk.yellow, `《✧》 RECONECTANDO EN ${Math.ceil(reconnectDelay / 1000)}S...`, '🔁')
+reconnectTimer = setTimeout(async () => {
+reconnectTimer = undefined
+await global.reloadHandler(true).catch(console.error)
+}, reconnectDelay)
+reconnectTimer.unref?.()
+}
+}
+process.once('uncaughtException', error => shutdownDatabaseAndExit(0, error))
+process.once('unhandledRejection', error => shutdownDatabaseAndExit(1, error))
+let isInit = true;
+let handler = await import('./plugins/router/handler.js')
+global.reloadHandler = async function(restatConn) {
+try { const Handler = await import(`./plugins/router/handler.js?update=${Date.now()}`).catch(console.error); if (Object.keys(Handler || {}).length) handler = Handler } catch (e) { console.error(e); }
+if (restatConn) {
+const oldChats = global.conn.chats
+try { global.conn.ws.close() } catch (e) { }
+conn.ev.removeAllListeners()
+global.conn = await makeWASocket(connectionOptions, { chats: oldChats, skipStoreBind: pairingRequested && !state.creds?.registered })
+setMediaQueueConnection(global.conn)
+startMediaWorker(global.conn)
+attachSessionState(global.conn, { id: 'primary', type: 'standard', path: global.Rubysessions })
+conn = global.conn
+isInit = true
+}
+if (!isInit) { conn.ev.off('messages.upsert', conn.handler); conn.ev.off('messages.update', conn.messagesUpdate); conn.ev.off('group-participants.update', conn.participantsUpdate); conn.ev.off('groups.update', conn.groupsUpdate); conn.ev.off('connection.update', conn.connectionUpdate); conn.ev.off('creds.update', conn.credsUpdate); }
+global.conn.__groupEventStartedAt = Date.now()
+global.conn.__groupEventReadyAt = global.conn.__groupEventStartedAt + 15_000
+conn.handler = handler.handler.bind(global.conn)
+conn.participantsUpdate = handler.participantsUpdate.bind(global.conn)
+conn.groupsUpdate = handler.groupsUpdate.bind(global.conn)
+conn.messagesUpdate = handler.messagesUpdate.bind(global.conn)
+conn.connectionUpdate = connectionUpdate.bind(global.conn)
+conn.credsUpdate = debouncedSaveCreds
+conn.ev.on('messages.upsert', conn.handler)
+conn.ev.on('messages.update', conn.messagesUpdate)
+conn.ev.on('group-participants.update', conn.participantsUpdate)
+conn.ev.on('groups.update', conn.groupsUpdate)
+conn.ev.on('connection.update', conn.connectionUpdate)
+conn.ev.on('creds.update', conn.credsUpdate)
+isInit = false
+return true
+};
+await global.reloadHandler(false)
+global.rutaJadiBot = join(process.cwd(), global.jadi || 'MahiruJadiBots')
+function hasValidSubBotCredentials(sessionPath) {
+try {
+const credsPath = join(sessionPath, 'creds.json')
+const authDbPath = join(sessionPath, 'auth.db')
+if (existsSync(credsPath)) {
+const parsed = JSON.parse(readFileSync(credsPath, 'utf8'))
+return Boolean(parsed?.me || parsed?.registered || parsed?.noiseKey || parsed?.signedIdentityKey)
+}
+if (existsSync(authDbPath)) return statSync(authDbPath).size > 0
+return false
+} catch (error) {
+console.error(`Credenciales inválidas en ${sessionPath}:`, error)
+return false
+}
+}
+function limpiarSubBots() {
+const jadiDir = global.rutaJadiBot
+if (!existsSync(jadiDir)) return []
+const validPaths = []
+for (const entry of readdirSync(jadiDir)) {
+const sessionPath = join(jadiDir, entry)
+try {
+if (!statSync(sessionPath).isDirectory()) continue
+if (!hasValidSubBotCredentials(sessionPath)) {
+rmSync(sessionPath, { recursive: true, force: true })
+console.log(chalk.yellow(`《✧》carpeta de  Sub-Bot eliminado al inicio: ${entry}`))
+continue
+}
+validPaths.push(sessionPath)
+} catch (error) {
+console.error(`Error evaluando Sub-Bot ${entry}:`, error)
+try { rmSync(sessionPath, { recursive: true, force: true }) } catch (removeError) { console.error(`《✧》 No se pudo borrar Sub-Bot corrupto ${entry}:`, removeError) }
+}
+}
+return validPaths
+}
+let subBotsStartupStarted = false
+async function startSubBotsAfterReady() {
+if (subBotsStartupStarted) return
+subBotsStartupStarted = true
+if (global.RubyJadibts || true) {
+if (!existsSync(global.rutaJadiBot)) {
+mkdirSync(global.rutaJadiBot, { recursive: true });
+console.log(chalk.bold.cyan(`《✧》 Carpeta de sub-Bots creada exitosamente`))
+} else {
+console.log(chalk.bold.cyan(`🪅 iniciando sub-Bots...`))
+}
+const subBotPaths = limpiarSubBots()
+if (subBotPaths.length > 0) {
+const batchSize = Math.max(1, Number(global.subBotLoadBatch || process.env.SUBBOT_LOAD_BATCH || 1))
+const loadDelayMs = Math.max(250, Number(global.subBotLoadDelayMs || process.env.SUBBOT_LOAD_DELAY_MS || 2500))
+for (let i = 0; i < subBotPaths.length; i += batchSize) {
+const batch = subBotPaths.slice(i, i + batchSize)
+await Promise.all(batch.map(async (botPath) => {
+try {
+await RubyJadiBot({ pathRubyJadiBot: botPath, m: null, conn, args: '', usedPrefix: '/', command: 'serbot', startupLoad: true })
+} catch(e) {
+console.log(chalk.red('Error recargando subbot:'), e)
+}
+}))
+if (i + batchSize < subBotPaths.length) await new Promise(resolve => setTimeout(resolve, loadDelayMs + Math.floor(Math.random() * 750)))
+}
+}
+}
+}
+if (!pairingRequested || state.creds?.registered) await startSubBotsAfterReady()
+else conn.ev.on('connection.update', async update => {
+if (update?.connection === 'open') await startSubBotsAfterReady()
+if (update?.connection === 'close') await startSubBotsAfterReady()
+})
+const pluginFolder = join(process.cwd(), 'plugins/commands')
+const pluginFilter = (filename) => /\.js$/.test(filename)
+global.plugins = {}
+global.commandsMap = global.commandsMap || new Map()
+async function getPluginFiles(folder, base = folder) {
+const entries = await readdir(folder, { withFileTypes: true })
+entries.sort((a, b) => a.name.localeCompare(b.name)).sort((a, b) => (b.name === 'enable') - (a.name === 'enable'))
+const batches = await Promise.all(entries.map(async (entry) => {
+const fullPath = join(folder, entry.name)
+const relativePath = fullPath.slice(base.length + 1).replace(/\\/g, '/')
+if (entry.isDirectory()) return getPluginFiles(fullPath, base)
+return pluginFilter(entry.name) ? [relativePath] : []
+}))
+return batches.flat()
+}
+async function watchPluginTree(folder, base = folder) {
+watch(folder, (_ev, filename) => {
+if (filename) {
+const relativePath = join(folder.slice(base.length), filename.toString()).replace(/^\/+/, '').replace(/\\/g, '/')
+global.reload(_ev, relativePath)
+} else filesInit().then(() => Object.keys(global.plugins)).catch(console.error)
+})
+const entries = await readdir(folder, { withFileTypes: true })
+await Promise.all(entries.filter(entry => entry.isDirectory()).map(entry => watchPluginTree(join(folder, entry.name), base)))
+}
+async function filesInit() {
+const files = (await getPluginFiles(pluginFolder)).filter(pluginFilter)
+const batchSize = Number(global.opts?.['plugin-batch-size']) || 24
+for (let i = 0; i < files.length; i += batchSize) {
+const batch = files.slice(i, i + batchSize)
+await Promise.all(batch.map(async (filename) => {
+try {
+const file = global.__filename(join(pluginFolder, filename))
+const module = await import(file)
+global.plugins[filename] = module.default || module
+registerPluginCommands(filename, global.plugins[filename])
+} catch (e) {
+conn.logger.error(e)
+delete global.plugins[filename]
+unregisterPluginCommands(filename)
+}
+}))
+if (i + batchSize < files.length) await new Promise(resolve => setImmediate(resolve))
+}
+}
+filesInit().then((_) => rebuildCommandsMap(global.plugins)).catch(console.error);
+global.reload = async (_ev, filename) => {
+if (pluginFilter(filename)) {
+const dir = global.__filename(join(pluginFolder, filename), true);
+if (filename in global.plugins) {
+try { await access(dir); conn.logger.info(`✨ Plugin actualizado: '${filename}'`) }
+catch { conn.logger.warn(`🪴 Plugin eliminado: '${filename}'`); delete global.plugins[filename]; unregisterPluginCommands(filename); return }
+} else conn.logger.info(`✨ Nuevo plugin: '${filename}'`);
+const source = await readFile(dir).catch(error => { conn.logger.error(error); return null })
+if (!source) return
+const err = syntaxerror(source, filename, { sourceType: 'module', allowAwaitOutsideFunction: true, });
+if (err) conn.logger.error(`❌ Error sintaxis: '${filename}'
+${format(err)}`)
+else {
+try { const module = (await import(`${global.__filename(dir)}?update=${Date.now()}`)); global.plugins[filename] = module.default || module; registerPluginCommands(filename, global.plugins[filename]) } catch (e) { conn.logger.error(`❌ Error sintaxis: '${filename}
+${format(e)}'`); unregisterPluginCommands(filename) } finally { global.plugins = Object.fromEntries(Object.entries(global.plugins).sort(([a], [b]) => (b.startsWith('enable/') - a.startsWith('enable/')) || a.localeCompare(b))); rebuildCommandsMap(global.plugins) }
+}
+}
+}
+Object.freeze(global.reload)
+watchPluginTree(pluginFolder).catch(console.error)
+async function isValidPhoneNumber(number) {
+const digits = String(number || '').replace(/\D/g, '')
+return digits.length >= 8 && digits.length <= 15
+}
+function clearTmp() {
+const tmpDirectories = [tmpdir(), join(process.cwd(), 'tmp')];
+tmpDirectories.forEach(dir => {
+if (!existsSync(dir)) return;
+readdirSync(dir).forEach(file => {
+const filePath = join(dir, file);
+try {
+const stats = statSync(filePath);
+if (stats.isFile() && (Date.now() - stats.mtimeMs > 3 * 60 * 1000)) {
+unlinkSync(filePath);
+}
+} catch (e) { }
+});
+});
+}
+function purgeSession() {
+try {
+const sessionDir = `./${global.Rubysessions}`;
+if (!existsSync(sessionDir)) return;
+const files = readdirSync(sessionDir);
+files.forEach(file => {
+const filePath = join(sessionDir, file);
+try {
+const stats = statSync(filePath);
+if (file.startsWith('pre-key-') && (Date.now() - stats.mtimeMs > 3600000)) {
+unlinkSync(filePath);
+}
+} catch (e) { }
+});
+} catch (e) { console.log("🪅 Erroren en la sesión principal:", e); }
+}
+function purgeSessionSB() {
+try {
+const jadiDir = global.rutaJadiBot;
+if (!existsSync(jadiDir)) return;
+const listaDirectorios = readdirSync(jadiDir);
+listaDirectorios.forEach(directorio => {
+const subBotPath = join(jadiDir, directorio);
+if (statSync(subBotPath).isDirectory()) {
+const files = readdirSync(subBotPath);
+files.forEach(file => {
+const filePath = join(subBotPath, file);
+try {
+const stats = statSync(filePath);
+if (file.startsWith('pre-key-') && (Date.now() - stats.mtimeMs > 3600000)) {
+unlinkSync(filePath);
+}
+} catch (e) { }
+});
+}
+});
+} catch (e) { console.log("🌸 Error en Sub-Bots:", e); }
+}
+const tmpCleanerInterval = setInterval(async () => {
+await clearTmp()
+}, 1000 * 60 * 2)
+tmpCleanerInterval.unref()
+const sessionCleanerInterval = setInterval(async () => {
+await purgeSession()
+await purgeSessionSB()
+console.log(chalk.cyanBright(`\n🪴 borrada AUTOMÁTICA COMPLETADA: TMP, PRE-KEYS Y SESIONES\n`))
+}, 1000 * 60 * 60)
+sessionCleanerInterval.unref()

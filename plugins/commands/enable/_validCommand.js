@@ -37,7 +37,7 @@ cachedPluginSize = pluginSize;
 
 async function getUnknownCommandThumbnail() {
 if (!thumbnailPromise) {
-thumbnailPromise = fetch('https://files.catbox.moe/xh78sz.jpg')
+thumbnailPromise = fetch('https://files.catbox.moe/g5fpch.jpg')
 .then((res) => (res.ok ? res.arrayBuffer() : null))
 .then((buf) => (buf ? Buffer.from(buf) : null))
 .catch(() => null);
@@ -81,9 +81,9 @@ return;
 
 const comando = m.text.trim().split(' ')[0];
 const msjDecorado =
-`(,,•᷄‎ࡇ•᷅ ,,)? ᥱᥣ ᥴ᥆mᥲᥒძ᥆ *${comando}* ᥒ᥆ sᥱ ᥱᥒᥴᥙᥱᥒ𝗍rᥲ rᥱgіs𝗍rᥲძ᥆. ᥱs ⍴᥆sіᑲᥣᥱ 𝗊ᥙᥱ ᥱs𝗍ᥱ mᥲᥣ ᥱsᥴrі𝗍᥆ ᥆ ᥒ᥆ ᥱ᥊іs𝗍ᥲ.
+`*Que mierda es* *${comando}* *乁⁠(⁠ ⁠•⁠_⁠•⁠ ⁠)⁠ㄏ? esa cagada no existe w*
 
-⍴ᥲrᥲ ᥴ᥆ᥒsᥙᥣ𝗍ᥲr ᥣᥲ ᥣіs𝗍ᥲ ᥴ᥆m⍴ᥣᥱ𝗍ᥲ ძᥱ 𝖿ᥙᥒᥴі᥆ᥒᥲᥣіძᥲძᥱs ᥙsᥲ:
+usa el cerebro para ver los comandos y usa:
 » *${usedPrefix}help*`;
 
 const thumb2 = await getUnknownCommandThumbnail();

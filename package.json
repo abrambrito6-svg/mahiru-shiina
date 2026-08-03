@@ -1,12 +1,12 @@
 {
-  "name": "ruby-hoshino-md",
+  "name": "mahiru shiina-MD",
   "version": "2.2.0",
   "description": "WhatsApp Bot Multi Device",
   "main": "index.js",
   "type": "module",
   "directories": {
-    "library": "src/library",
-    "commands": "src/commands",
+    "library": "plugins/library",
+    "commands": "plugins/commands",
     "src": "src"
   },
   "scripts": {
@@ -15,24 +15,24 @@
     "eslintfix": "eslint --fix .",
     "qr": "node index.js qr",
     "start": "node index.js",
-    "test": "node --check index.js && node --check src/bootstrap/app.js && node --check src/router/handler.js",
+    "test": "node --check index.js && node --check index.js && node --check plugins/router/handler.js",
     "test:baileys": "node scripts/baileys-smoke.js"
   },
   "author": {
-    "name": "Dioneibi-rip"
+    "name": "Navi-MD"
   },
   "license": "MIT-License",
-  "homepage": "https://github.com/Dioneibi-rip/Ruby-Hoshino-Bot",
+  "homepage": "https://github.com/abrambrito6-svg/mahiru-shiina",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Dioneibi-rip/Ruby-Hoshino-Bot.git"
+    "url": "git+https://github.com/abrambrito6-svg/mahiru-shiina.git"
   },
   "bugs": {
-    "url": "https://github.com/Dioneibi-rip/Ruby-Hoshino-Bot/issues"
+    "url": "https://github.com/abrambrito6-svg/mahiru-shiina/issues"
   },
   "dependencies": {
     "@img/sharp-wasm32": "^0.35.3",
-    "@whiskeysockets/baileys": "github:Dioneibi-rip/Ruby-Baileys",
+    "@whiskeysockets/baileys": "npm:baileys-leet",
     "better-sqlite3": "^11.10.0",
     "chalk": "^5.1.0",
     "cheerio": "npm:cheerio@1.0.0-rc.12",

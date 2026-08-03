@@ -1,5 +1,6 @@
 # auto — owner-gitup
 !.env.example
+# auto — owner-gitup
 *.backup
 *.bak
 *.db
@@ -15,8 +16,8 @@
 .npm/
 MahiruJadiBots
 MahiruSessions
+MahiruSessions/
 RubyJadiBots
-RubySessions/
 Sessions/
 Thumbs.db
 auth.db
