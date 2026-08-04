@@ -94,10 +94,10 @@ let listaSubBots = users.map((v, i) => {
 const uptime = v.uptime ? convertirMsAFormato(Date.now() - v.uptime) : toFancy('Desconocido')
 const numero = v.user.jid.split('@')[0]
 const nombre = v.user.name || toFancy('Sin Nombre')
-return `╭━ • 🤖 *SUB-BOT ${i + 1}* • ━
-│➤ *${toFancy("Usuario")}:* ${nombre}
-│➤ *${toFancy("Número")}:* wa.me/${numero}
-│➤ *${toFancy("Activo")}:* ${uptime}
+return `╭━ • 🌲 Sub Bot activos🌲 ${i + 1}* • ━
+│🌲 *${toFancy("Usuario")}:* ${nombre}
+│🪴 *${toFancy("Número")}:* wa.me/${numero}
+│🪅 *${toFancy("Activo")}:* ${uptime}
 ╰━━━━━━━━━━━━━`
 }).join('\n\n')
 
@@ -105,7 +105,7 @@ const finalMessage = users.length > 0 ? listaSubBots : `💤 ${toFancy("Actualme
 const headerText = `*${toFancy("SUB-BOTS CONECTADOS")}* ✨\n\n${toFancy("Total Activos:")} ${users.length}\n${users.length > 0 ? '───────────────\n' : ''}${finalMessage}`
 
 let mediaMessage = await prepareWAMessageMedia({
-image: { url: 'https://raw.githubusercontent.com/Dioneibi-rip/imagenes/refs/heads/main/855ccb61ddb6e8a6265750cb601ca07b.jpg' }
+image: { url: 'https://files.catbox.moe/xh78sz.jpg' }
 }, { upload: conn.waUploadToServer })
 
 let msg = generateWAMessageFromContent(m.chat, {
@@ -127,14 +127,14 @@ buttons: [
 {
 name: "quick_reply",
 buttonParamsJson: JSON.stringify({
-display_text: toFancy("sᥱr sᥙᑲ-ᑲ᥆𝗍 (QR)"),
+display_text: toFancy("Qr"),
 id: `${usedPrefix}qr`
 })
 },
 {
 name: "quick_reply",
 buttonParamsJson: JSON.stringify({
-display_text: toFancy("Oᑲ𝗍ᥱᥒᥱr Cóძіg᥆"),
+display_text: toFancy("Code"),
 id: `${usedPrefix}code`
 })
 }

@@ -351,8 +351,8 @@ return false
 async function runInvalidCommandNotice(conn, m, parsed = {}, usedPrefix = '') {
 if (!parsed?.command || !usedPrefix || shouldIgnoreBaileysMessage(m)) return false
 const commandText = `${usedPrefix}${parsed.command}`
-const message = `《✧》 𝙌𝙪𝙚 𝙢𝙞𝙚𝙧𝙙𝙖 𝙚𝙨 *${commandText}* (⁠☞⁠ ⁠ಠ⁠_⁠ಠ⁠)⁠☞❓ 𝙀𝙨𝙚 𝙘𝙤𝙢𝙖𝙣𝙤 𝙣𝙤 𝙚𝙭𝙞𝙨𝙩𝙚 
-
+const message = `《✧》 𝙌𝙪𝙚 𝙢𝙞𝙚𝙧𝙙𝙖 𝙚𝙨 *${commandText}* ❓ 𝙀𝙨𝙚 *comando* 𝙣𝙤 𝙚𝙭𝙞𝙨𝙩𝙚 
+*we*
 ✎ 𝙐𝙨𝙖 *${usedPrefix}𝙝𝙚𝙡𝙥* 𝙥𝙖𝙧𝙖 𝙫𝙚𝙧 𝙡𝙖 𝙡𝙞𝙨𝙩𝙖 𝙙𝙚 𝙘𝙤𝙢𝙖𝙣𝙙𝙤𝙨 𝙙𝙞𝙨𝙥𝙤𝙣𝙞𝙗𝙡𝙚𝙨.`
 await (m.reply?.(message) || conn.reply?.(m.chat, message, m))
 return true

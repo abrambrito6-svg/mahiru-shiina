@@ -2,7 +2,7 @@ import fs from 'fs'
 import path from 'path'
 import sharp from 'sharp'
 
-const BANNERS_DIR = path.join(process.cwd(), 'src', 'banners')
+const BANNERS_DIR = path.join(process.cwd(), 'plugins', 'banners')
 
 let handler = async (m, { conn }) => {
   try {
@@ -38,7 +38,8 @@ let handler = async (m, { conn }) => {
     fs.writeFileSync(bannerPath, jpgBuffer)
 
     // Limpiar caché SOLO de este bot
-    global._menuMediaCache ||= new Map()
+    if (!global._menuMediaCache) global._menuMediaCache = new Map()
+const menuMediaCache = global._menuMediaCache
     global._menuMediaCache.delete(botJid)
 
     await conn.sendMessage(m.chat, {

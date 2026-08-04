@@ -1,6 +1,6 @@
 let handler = async (m, { conn, usedPrefix, command }) => {
 try {
-m.reply('「🪷」 Reiniciando la Bot....')
+m.reply('🌲 Reiniciando el socket....')
 setTimeout(() => {
 process.exit(1)
 }, 3000)

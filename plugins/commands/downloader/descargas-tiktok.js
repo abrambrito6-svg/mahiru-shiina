@@ -3,14 +3,14 @@ import { enqueueMediaJob, getMediaQueueConnection } from '../../library/queue.js
 import { assertRemoteFileSize, replyIfMediaTooLarge } from '../../library/media-size.js'
 const tiktokRegex=/^(https?:\/\/)?(www\.|vm\.|vt\.|m\.|t\.)?tiktok\.com\/.+/i
 const formatDate=timestamp=>new Date(Number(timestamp||0)*1000).toLocaleString('es-ES',{timeZone:'America/Mexico_City'})
-const caption=result=>`_💌  ᩭ✎Tiktok sin marca de agua descargado con éxito_\n\n「${result.title||'✧ 𝑺𝒊𝒏 𝒕𝒊𝒕𝒖𝒍𝒐 ✧'}」\n\n❀ 𝘼𝙐𝙏𝙊𝙍: ${result.author?.nickname||'Desconocido'}\n❀ 𝘿𝙐𝙍𝘼𝘾𝙄𝙊𝙉: ${result.duration||0}s\n❀ 𝙑𝙄𝙎𝙏𝘼𝙎: ${result.play_count||0}\n❀ 𝙇𝙄𝙆𝙀𝙎: ${result.digg_count||0}\n❀ 𝘾𝙊𝙈𝙀𝙉𝙏𝘼𝙍𝙄𝙊𝙎: ${result.comment_count||0}\n❀ 𝘾𝙊𝙈𝙋𝘼𝙍𝙏𝙄𝘿𝙊𝙎: ${result.share_count||0}\n❀ 𝙁𝙀𝘾𝙃𝘼: ${formatDate(result.create_time)}`
+const caption=result=>`_🌲 descargado con éxito_\n\n「${result.title||'✧ 𝑺𝒊𝒏 𝒕𝒊𝒕𝒖𝒍𝒐 ✧'}」\n\n❀ 𝘼𝙐𝙏𝙊𝙍: ${result.author?.nickname||'Desconocido'}\n❀ 𝘿𝙐𝙍𝘼𝘾𝙄𝙊𝙉: ${result.duration||0}s\n❀ 𝙑𝙄𝙎𝙏𝘼𝙎: ${result.play_count||0}\n❀ 𝙇𝙄𝙆𝙀𝙎: ${result.digg_count||0}\n❀ 𝘾𝙊𝙈𝙀𝙉𝙏𝘼𝙍𝙄𝙊𝙎: ${result.comment_count||0}\n❀ 𝘾𝙊𝙈𝙋𝘼𝙍𝙏𝙄𝘿𝙊𝙎: ${result.share_count||0}\n❀ 𝙁𝙀𝘾𝙃𝘼: ${formatDate(result.create_time)}`
 const searchTikTok=async keywords=>{
 const{data:response}=await axios.post('https://www.tikwm.com/api/feed/search',new URLSearchParams({keywords,count:'10',cursor:'0',HD:'1'}),{timeout:15000,headers:{'Content-Type':'application/x-www-form-urlencoded',Cookie:'current_language=en','User-Agent':'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36'}})
 return(response?.data?.videos||[]).filter(video=>video.play)
 }
 const handler=async(m,{conn,args,usedPrefix,command})=>{
 const input=args.join(' ').trim()
-if(!input)return conn.reply(m.chat,`*< DESCARGAS - TIKTOK />*\n\n*☁️ Iɴɢʀᴇsᴇ Uɴ Eɴʟᴀᴄᴇ Dᴇ Vɪᴅᴇᴏ O Uɴ Tᴇxᴛᴏ Dᴇ Bᴜ́sᴏᴜᴇᴅᴀ.*\n\n*💌 Eᴊᴇᴍᴘʟᴏ:* _${usedPrefix+command} https://vm.tiktok.com/ZM6UHJYtE/_\n_${usedPrefix+command} edit de Ruby_`.trim(),m)
+if(!input)return conn.reply(m.chat,`*< DESCARGAS - TIKTOK />*\n\n*☁️ Iɴɢʀᴇsᴇ Uɴ Eɴʟᴀᴄᴇ Dᴇ Vɪᴅᴇᴏ O Uɴ Tᴇxᴛᴏ Dᴇ Bᴜ́sᴏᴜᴇᴅᴀ.*\n\n*💌 Eᴊᴇᴍᴘʟᴏ:* _${usedPrefix+command} https://vm.tiktok.com/ZM6UHJYtE/_\n_${usedPrefix+command} edit de cr7_`.trim(),m)
 try{
 if(tiktokRegex.test(input)){
 const payload=await global.rcanal(`_💌 @${m.sender.split('@')[0]} ᩭ✎Enviando Video, espere un momento..._`,m)
