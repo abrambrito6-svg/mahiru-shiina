@@ -62,7 +62,7 @@ extendedTextMessage:{
 text:`${matchedUrl}\n\n${msg}`,
 matchedText:matchedUrl,
 canonicalUrl:matchedUrl,
-title:'⏤͟͞ू⃪  ̸̷͢𝐑𝐮𝐛y͟ 𝐇𝐨𝐬𝐡in͟ᴏ 𝐁𝐨t͟˚₊·—̳͟͞͞♡̥',
+title:'⋆ ᴹᵃʰⁱʳᵘ ˢʰⁱⁱⁿᵃ',
 description:'꒰ ᑲіᥱᥒ᥎ᥱᥒіძ᥆ ᥲ⋆ ᴹᵃʰⁱʳᵘ ˢʰⁱⁱⁿᵃ꒱',
 previewType:'shadow',
 jpegThumbnail:rimg,
@@ -83,7 +83,7 @@ serverMessageId:-1
 },
 {quoted:m}
 )
-await m.react('🎀')
+await m.react('🌲')
 }catch(e){
 }
 }

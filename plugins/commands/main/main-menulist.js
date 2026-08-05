@@ -1,12 +1,32 @@
 import path from 'path'
+import fs from 'fs'
 import { prepareWAMessageMedia, generateWAMessageFromContent, proto } from '@whiskeysockets/baileys'
 import moment from 'moment-timezone'
 
 let menuThumbPromise = null
 
+function getBotDisplayName(conn) {
+  try {
+    const jid = (conn.user && (conn.user.jid || conn.user.id)) || 'bot'
+    const safe = String(jid).replace(/[^a-z0-9]/gi, '_')
+    const file = path.join(process.cwd(), 'plugins', 'botnames', safe + '.txt')
+    if (fs.existsSync(file)) {
+      const t = fs.readFileSync(file, 'utf8').trim()
+      if (t) return t
+    }
+    if (global._botNames && global._botNames.get(jid)) return global._botNames.get(jid)
+    if (global.db && typeof global.db.get === 'function') {
+      const st = global.db.get('settings', jid) || {}
+      if (st.botName) return String(st.botName)
+    }
+    if (conn.user && conn.user.name) return String(conn.user.name)
+  } catch (e) {}
+  return 'Mahiru'
+}
+
 const defaultMenu = {
   before: `⋆˚¡𝗛𝗼𝗹𝗮 *%name*! ${ucapan()} ˚｡
-𝘀𝗼𝘆 𝗠𝗮𝗵𝗶𝗿𝘂 ⋆ 𝗻𝗼 𝘀𝗼𝘆 𝘁𝘂 𝗲𝘀𝗽𝗼𝘀𝗮,
+𝘀𝗼𝘆 *%botname* ⋆ 𝗻𝗼 𝘀𝗼𝘆 𝘁𝘂 𝗲𝘀𝗽𝗼𝘀𝗮,
 𝗽𝗲𝗿𝗼 𝘀𝗶́ 𝘁𝘂 𝗯𝗼𝘁 𝗳𝗮𝘃𝗼𝗿𝗶𝘁𝗼 (˶ᵔ ᵕ ᵔ˶) > 𝘅𝗱
 
 > 《✧》 𝗜𝗡𝗙𝗢 𝗗𝗘𝗟 𝗕𝗢𝗧
@@ -65,9 +85,9 @@ let handler = async (m, { conn, usedPrefix }) => {
     const media = await getMenuMedia(conn)
 
     const sections = [{
-      title: '',
+      title: 'ʚ 𝗠𝗘𝗡𝗨𝗦 𝗗𝗘 𝗠𝗔𝗛𝗜𝗥𝗨 ɞ',
       rows: [
-        { title: '', description: '', id: prefix + 'menuall' },
+        { title: '᭝ 𝗠𝗘𝗡𝗨 𝗖𝗢𝗠𝗣𝗟𝗘𝗧𝗢', description: 'lista completa de comandos', id: prefix + 'menuall' },
         { title: '᭝ 𝗠𝗘𝗡𝗨 𝗗𝗘𝗦𝗖𝗔𝗥𝗚𝗔𝗦', description: 'musica, video, tiktok, ig, fb y mas', id: prefix + 'menudescargas' },
         { title: '᭝ 𝗠𝗘𝗡𝗨 𝗘𝗖𝗢𝗡𝗢𝗠𝗜𝗔', description: 'rpg, economia, mina, caza y aventura', id: prefix + 'menueconomia' },
         { title: '᭝ 𝗠𝗘𝗡𝗨 𝗚𝗔𝗖𝗛𝗔', description: 'gacha, roll y coleccion de waifus', id: prefix + 'menugacha' },
@@ -93,8 +113,11 @@ let handler = async (m, { conn, usedPrefix }) => {
       .replace(/%level/g, String(level))
       .replace(/%role/g, String(role))
 
+    const botname = getBotDisplayName(conn)
+
     const beforeText = defaultMenu.before
       .replace(/%name/g, name)
+      .replace(/%botname/g, botname)
       .replace(/%muptime/g, muptime)
       .replace(/%uptime/g, uptime)
       .replace(/%totalreg/g, String(totalreg))
@@ -106,7 +129,7 @@ let handler = async (m, { conn, usedPrefix }) => {
         name: 'quick_reply',
         buttonParamsJson: JSON.stringify({
           display_text: '',
-          id: prefix + 'essential'
+          id: prefix + ''
         })
       },
       {

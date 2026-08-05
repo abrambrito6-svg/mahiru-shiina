@@ -19,6 +19,10 @@ global.botNumber = ''
 global.owner = [
   ['50256037776', '✦ 𝐌𝐚𝐡𝐢𝐫𝐮 𝐒𝐡𝐢𝐢𝐧𝐚 ✦', true],
     
+['593962660107', 'SEBAS', true],
+    
+['527122304901', 'bot', true],
+    
  ['50244765267', 'mahiru', true],
 
  
