@@ -2,7 +2,7 @@ const imagenes=[
 "https://files.catbox.moe/xh78sz.jpg","https://files.catbox.moe/mhzny4.jpg","https://files.catbox.moe/lxcpnm.jpg","https://files.catbox.moe/494lft.jpg","https://files.catbox.moe/p5dm5a.jpg","https://files.catbox.moe/7xkjri.jpg"
 ]
 
-const newsletterJid='120363335626706839@newsletter'
+const newsletterJid='120363427643259597@newsletter'
 const newsletterName='𖥔⋆ ᴹᵃʰⁱʳᵘ ˢʰⁱⁱⁿᵃ꒱࣭'
 const fallbackImage='https://files.catbox.moe/xh78sz.jpg'
 
@@ -63,7 +63,7 @@ text:`${matchedUrl}\n\n${msg}`,
 matchedText:matchedUrl,
 canonicalUrl:matchedUrl,
 title:'⋆ ᴹᵃʰⁱʳᵘ ˢʰⁱⁱⁿᵃ',
-description:'꒰ ᑲіᥱᥒ᥎ᥱᥒіძ᥆ ᥲ⋆ ᴹᵃʰⁱʳᵘ ˢʰⁱⁱⁿᵃ꒱',
+description:'ᴹᵃʰⁱʳᵘ ˢʰⁱⁱⁿᵃ꒱',
 previewType:'shadow',
 jpegThumbnail:rimg,
 contextInfo:{
