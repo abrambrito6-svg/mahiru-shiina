@@ -6,6 +6,9 @@ const newsletterName = '⋆｡˚ 𝗠𝗮𝗵𝗶𝗿𝘂 • 𝗦𝗵𝗶𝗶�
 const CANAL = 'https://whatsapp.com/channel/0029Vb88DAM0G0XiQes3K42c'
 const COMUNIDAD = 'https://chat.whatsapp.com/DmJuFZyRl01FiDrlghlp77'
 
+const AUDIO_WELCOME = 'https://files.catbox.moe/k01h40.mp4'
+const AUDIO_GOODBYE = 'https://files.catbox.moe/eb1v0p.mp3'
+
 function normalizeMentionJid(value) {
   if (!value) return null
   if (typeof value === 'object') value = value.id || value.jid || value.phoneNumber || value.lid || ''
@@ -97,7 +100,7 @@ export async function before(m, { conn, participants, groupMetadata }) {
 > Miembros › *${groupSize}*
 > Fecha › ${fecha}
 
-> ${String(desc).slice(0, 120)}${String(desc).length > 120 ? '...' : ''}
+> \( {String(desc).slice(0, 120)} \){String(desc).length > 120 ? '...' : ''}
 
 《✧》 𝗟𝗶𝗻𝗸𝘀
 > Canal › ${CANAL}
@@ -125,6 +128,12 @@ export async function before(m, { conn, participants, groupMetadata }) {
           },
           { quoted: null }
         )
+
+        await conn.sendMessage(m.chat, {
+          audio: { url: AUDIO_WELCOME },
+          mimetype: 'audio/mp4',
+          ptt: true
+        })
       } else if (isBye) {
         let text
         if (chat.byeText) {
@@ -166,6 +175,12 @@ export async function before(m, { conn, participants, groupMetadata }) {
           },
           { quoted: null }
         )
+
+        await conn.sendMessage(m.chat, {
+          audio: { url: AUDIO_GOODBYE },
+          mimetype: 'audio/mpeg',
+          ptt: true
+        })
       }
     } catch (error) {
       console.error(error && error.message ? error.message : error)

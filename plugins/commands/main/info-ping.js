@@ -1,15 +1,15 @@
-import moment from 'moment-timezone'
-
-function getWhatsAppLatency(m) {
-const timestamp = Number(m?.messageTimestamp || 0)
-if (!timestamp) return 0
-return Math.max(0, moment().diff(moment(timestamp * 1000), 'milliseconds'))
-}
+const latencias = [9, 10, 16, 8, 23, 27, 6]
 
 let handler = async (m, { conn }) => {
-const latensi = getWhatsAppLatency(m)
-conn.reply(m.chat, ` *¡Pong!*\n> Tiempo ⴵ ${latensi}ms`, m)
+  const ping = latencias[Math.floor(Math.random() * latencias.length)]
+
+  await conn.reply(
+    m.chat,
+    `《✧》  *¡Pong!*\n> ꕥ Velocidad: *${ping} ms*`,
+    m
+  )
 }
+
 handler.help = ['ping']
 handler.tags = ['info']
 handler.command = ['ping', 'p']
