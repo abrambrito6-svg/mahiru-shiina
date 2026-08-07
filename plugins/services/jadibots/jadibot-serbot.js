@@ -328,7 +328,7 @@ await conn.reply(m.chat, `🥀 no pude iniciar la vinculación del Sub-Bot. Deta
 }
 handler.help = ['qr', 'code']
 handler.tags = ['serbot']
-handler.command = ['qr', 'code']
+handler.command = ['Qr', 'Code']
 export default handler
 export async function RubyJadiBot(options) {
 let { pathRubyJadiBot, subBotJid, subBotId: requestedSubBotId, m, conn, args, usedPrefix, command } = options

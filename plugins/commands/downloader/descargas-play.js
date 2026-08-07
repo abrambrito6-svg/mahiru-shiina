@@ -1,7 +1,7 @@
 import { prepareWAMessageMedia, generateWAMessageFromContent, proto } from '@whiskeysockets/baileys'
 import axios from '../../library/http.js'
 
-const SEARCH_API = 'https://api-gohan-v1.onrender.com/search/youtube'
+const SEARCH_API = 'https://luxinfinity.vercel.app/api/search/youtube?query=[PARAMETRO]&limit=10'
 const AUDIO_API = 'https://api.lempi.lat/dl/yta'
 const VIDEO_API = 'https://api.lempi.lat/dl/ytv'
 const API_KEY = 'lem377'
@@ -173,14 +173,14 @@ let handler = async (m, { conn, usedPrefix, command, text, args }) => {
       {
         name: 'quick_reply',
         buttonParamsJson: JSON.stringify({
-          display_text: '✦ Musica',
+          display_text: '🎵 𝗠𝗣𝟯 (𝗔𝘂𝗱𝗶𝗼)',
           id: prefix + 'playaudio ' + key
         })
       },
       {
         name: 'quick_reply',
         buttonParamsJson: JSON.stringify({
-          display_text: '✦ Video',
+          display_text: '📹 𝗠𝗣𝟰 (𝗩𝗶𝗱𝗲𝗼)',
           id: prefix + 'playvideo ' + key
         })
       }
