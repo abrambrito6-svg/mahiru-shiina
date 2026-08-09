@@ -1,7 +1,7 @@
 import { prepareWAMessageMedia, generateWAMessageFromContent, proto } from '@whiskeysockets/baileys'
 import axios from '../../library/http.js'
 
-const SEARCH_API = 'https://luxinfinity.vercel.app/api/search/youtube?query=[PARAMETRO]&limit=10'
+const SEARCH_API = 'https://api-gohan-v1.onrender.com/search/youtube?q='
 const AUDIO_API = 'https://api.lempi.lat/dl/yta'
 const VIDEO_API = 'https://api.lempi.lat/dl/ytv'
 const API_KEY = 'lem377'

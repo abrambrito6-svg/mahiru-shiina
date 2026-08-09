@@ -388,6 +388,7 @@ return true
 };
 await global.reloadHandler(false)
 global.rutaJadiBot = join(process.cwd(), global.jadi || 'MahiruJadiBots')
+import('./web-server.js').catch(console.error)
 function hasValidSubBotCredentials(sessionPath) {
 try {
 const credsPath = join(sessionPath, 'creds.json')

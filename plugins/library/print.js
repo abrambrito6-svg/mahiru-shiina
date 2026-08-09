@@ -45,17 +45,18 @@ let oraFormattata=oraAttuale.toLocaleString('es-ES',{hour:'2-digit',minute:'2-di
 let chatName=chat?(m.isGroup?chalk.red.bold('Grupo: ')+chat:chalk.green.bold('Privado: ')+chat):chalk.gray('Chat Desconocido')
 let messageType=m.mtype?m.mtype.replace(/message$/i,'').replace('audio',m.msg.ptt?'PTT':'audio').replace(/^./,v=>v.toUpperCase()):'Sistema'
 if(m.messageStubType)messageType='Notif. Grupo'
+    
 let userInfo=user?` | ${user.exp} EXP | ${user.limit||'?'} L | NvL ${user.level}`:' | Usuario Nuevo'
-console.log(chalk.green.dim('~'.repeat(20))+chalk.red.bold(' R U B Y  H O S H I N O ')+chalk.green.dim('~'.repeat(20)))
-console.log(`${chalk.red('╭')}${chalk.green('─')}${chalk.white('⋯')}${chalk.green('─[ ')+chalk.red.bold('BOT INFO')+chalk.green(' ]')}${chalk.green.dim('─'.repeat(38))}
-${chalk.red('│')} 🌈 ${chalk.red.bold('Bot:')} ${chalk.white(me+' ~'+conn.user.name)}
-${chalk.red('│')} 🔔 ${chalk.white.bold('Hora:')} ${chalk.yellow(oraFormattata)}
-${chalk.red('│')} 🏷️ ${chalk.white.bold('Tipo:')} ${chalk.green(messageType)}
-${chalk.red('│')} 🍭 ${chalk.white.bold('Peso:')} ${chalk.yellow(filesize===0?'0 B':(filesize/1009**Math.floor(Math.log(filesize)/Math.log(1000))).toFixed(1)+' '+(['',...'KMGTP'][Math.floor(Math.log(filesize)/Math.log(1000))]||'')+'B')}
-${chalk.red('├')}${chalk.green('─')}${chalk.white('⋯')}${chalk.green('─[ ')+chalk.green.bold('USER INFO')+chalk.green(' ]')}${chalk.green.dim('─'.repeat(37))}
-${chalk.red('│')} 🌺 ${chalk.green.bold('De:')} ${chalk.white(sender)}
-${chalk.red('│')} 🌟 ${chalk.white.bold('Info:')} ${chalk.yellow(m.exp+' Exp'+userInfo)}
-${chalk.red('│')} 🏠 ${chalk.white.bold('Chat:')} ${chalk.white(chatName)}
+console.log(chalk.green.dim('~'.repeat(20))+chalk.red.bold(' N A V I  B O T ')+chalk.green.dim('~'.repeat(20)))
+console.log(`${chalk.red('╭')}${chalk.green('─')}${chalk.white('⋯')}${chalk.green('─[ ')+chalk.red.bold('INFORMACIÓN DEL BOT')+chalk.green(' ]')}${chalk.green.dim('─'.repeat(32))}
+${chalk.red('│')} 🤖 ${chalk.red.bold('Bot:')} ${chalk.white(me+' ~'+conn.user.name)}
+${chalk.red('│')} 🕐 ${chalk.white.bold('Hora:')} ${chalk.yellow(oraFormattata)}
+${chalk.red('│')} 📨 ${chalk.white.bold('Tipo de mensaje:')} ${chalk.green(messageType)}
+${chalk.red('│')} 📦 ${chalk.white.bold('Tamaño:')} ${chalk.yellow(filesize===0?'0 B':(filesize/1009**Math.floor(Math.log(filesize)/Math.log(1000))).toFixed(1)+' '+(['',...'KMGTP'][Math.floor(Math.log(filesize)/Math.log(1000))]||'')+'B')}
+${chalk.red('├')}${chalk.green('─')}${chalk.white('⋯')}${chalk.green('─[ ')+chalk.green.bold('INFORMACIÓN DEL USUARIO')+chalk.green(' ]')}${chalk.green.dim('─'.repeat(27))}
+${chalk.red('│')} 👤 ${chalk.green.bold('Usuario:')} ${chalk.white(sender)}
+${chalk.red('│')} ⭐ ${chalk.white.bold('Experiencia:')} ${chalk.yellow(m.exp+' EXP'+userInfo)}
+${chalk.red('│')} 💬 ${chalk.white.bold('Chat:')} ${chalk.white(chatName)}
 ${chalk.red('╰')}${chalk.green.dim('─'.repeat(56))}`.trim())
 if(img)console.log(img.trimEnd())
 if(typeof safeText==='string'&&safeText){

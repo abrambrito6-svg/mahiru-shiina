@@ -85,9 +85,9 @@ let handler = async (m, { conn, usedPrefix }) => {
     const media = await getMenuMedia(conn)
 
     const sections = [{
-      title: 'ʚ 𝗠𝗘𝗡𝗨𝗦 𝗗𝗘 𝗠𝗔𝗛𝗜𝗥𝗨 ɞ',
+      title: '*OWNER VER EL CREADOR DEL BOT*',
       rows: [
-        { title: '᭝ 𝗠𝗘𝗡𝗨 𝗖𝗢𝗠𝗣𝗟𝗘𝗧𝗢', description: 'lista completa de comandos', id: prefix + 'menuall' },
+        { title: 'VER OWNER', description: 'lista completa de comandos', id: prefix + 'owner' },
         { title: '᭝ 𝗠𝗘𝗡𝗨 𝗗𝗘𝗦𝗖𝗔𝗥𝗚𝗔𝗦', description: 'musica, video, tiktok, ig, fb y mas', id: prefix + 'menudescargas' },
         { title: '᭝ 𝗠𝗘𝗡𝗨 𝗘𝗖𝗢𝗡𝗢𝗠𝗜𝗔', description: 'rpg, economia, mina, caza y aventura', id: prefix + 'menueconomia' },
         { title: '᭝ 𝗠𝗘𝗡𝗨 𝗚𝗔𝗖𝗛𝗔', description: 'gacha, roll y coleccion de waifus', id: prefix + 'menugacha' },
@@ -135,7 +135,7 @@ let handler = async (m, { conn, usedPrefix }) => {
       {
         name: 'single_select',
         buttonParamsJson: JSON.stringify({
-          title: '✦ Ver menus',
+          title: '《✧》 VER MENU',
           sections: sections
         })
       }
@@ -198,7 +198,7 @@ export default handler
 
 async function getMenuThumb() {
   if (!menuThumbPromise) {
-    menuThumbPromise = fetch('https://files.catbox.moe/xh78sz.jpg')
+    menuThumbPromise = fetch('https://files.catbox.moe/31lq71.png')
       .then(function (res) {
         return res.ok ? res.arrayBuffer() : null
       })
@@ -255,10 +255,10 @@ async function getMenuMedia(conn) {
     if (fs.existsSync(bannerPath)) {
       imageSource = { image: { url: bannerPath } }
     } else {
-      imageSource = { image: { url: 'https://files.catbox.moe/drg8ds.jpg' } }
+      imageSource = { image: { url: 'https://files.catbox.moe/31lq71.png' } }
     }
   } catch (e) {
-    imageSource = { image: { url: 'https://files.catbox.moe/xh78sz.jpg' } }
+    imageSource = { image: { url: 'https://files.catbox.moe/31lq71.png' } }
   }
 
   const media = await prepareWAMessageMedia(imageSource, {

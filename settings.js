@@ -49,7 +49,7 @@ global.libreria = 'Baileys'
 global.baileys = 'V 7.x.x'
 global.languaje = 'Español'
 
-global.vs = '1.0.0'
+global.vs = '1.3.4'
 
 global.nameqr = 'Mahiru-Shiina-MD'
 
@@ -165,15 +165,15 @@ global.rwait = '🕒'
 global.done = '✅'
 global.error = '✖️'
 global.msm = '⚠︎'
-global.emoji = '🍨'
-global.emoji2 = '🍭'
-global.emoji3 = '🌺'
-global.emoji4 = '💗'
-global.emoji5 = '🍡'
+global.emoji = '🐱'
+global.emoji2 = '👑'
+global.emoji3 = '🌱'
+global.emoji4 = '🪵'
+global.emoji5 = '🌲'
 global.emojis = global.emoji
 global.wait = '⚘𖠵⃕❖𖥔 𝑪𝒂𝒓𝒈𝒂𝒏𝒅𝒐...ꪶꪾ❍̵̤̂ꫂ\n❝ 𝐴𝑔𝑢𝑎𝑟𝑑𝑒 𝑢𝑛 𝑚𝑜𝑚𝑒𝑛𝑡𝑜 ❞'
 
-global.redesList = [global.channel, global.channel2, 'https://chat.whatsapp.com/IuulqF58r849rqJriD0kqK', global.md, global.correo].filter(Boolean)
+global.redesList = [global.channel, global.channel2, '', global.md, global.correo].filter(Boolean)
 global.redes = global.redesList[0]
 global.icono = global.catalogo
 global.icons = global.catalogo
@@ -272,7 +272,7 @@ global.rcanal = async (textoDelMensaje, m) => {
       matchedText: matchedUrl,
       canonicalUrl: matchedUrl,
       title: '⏤͟͞ू⃪  ̸̷͢mahiru shiina 𝐁𝐨t͟˚₊·—̳͟͞͞♡̥',
-      description: '꒰  ᑲіᥱᥒ᥎ᥱᥒіძ᥆ ᥲ ⋆ ᴹᵃʰⁱʳᵘ ˢʰⁱⁱⁿᵃ ꒱',
+      description: '꒰ঌ 𝙈𝙖𝙝𝙞𝙧𝙪 𝘽𝙤𝙩 ໒꒱ ✧',
       previewType: 'shadow',
       jpegThumbnail: rimg,
       contextInfo: {
@@ -284,7 +284,7 @@ global.rcanal = async (textoDelMensaje, m) => {
         forwardingScore: 999,
         forwardedNewsletterMessageInfo: {
           newsletterJid: global.channelRD?.id || '120363427643259597@newsletter',
-          newsletterName: global.channelRD?.name || '𖥔ᰔᩚ⋆｡˚ mahiru shiina 💫꒱࣭',
+          newsletterName: global.channelRD?.name || ' mahiru shiina 💫꒱࣭',
           serverMessageId: -1
         }
       }

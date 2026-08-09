@@ -16,10 +16,8 @@ return Boolean(m?.fromMe || isSameJid(sender, botJid))
 }
 
 export function pluginNeedsJob(plugin, name, command) {
-const tags = Array.isArray(plugin?.tags) ? plugin.tags.map((tag) => String(tag).toLowerCase()) : []
-const economyTagged = tags.some((tag) => ['economy', 'economia', 'rpg'].includes(tag)) || String(name || '').startsWith('rpg-')
-if (!economyTagged) return false
-return !['trabajo', 'job', 'empleo'].includes(String(command || '').toLowerCase())
+// Requisito de "elegir chamba" desactivado a pedido de Navi.
+return false
 }
 
 export function userHasJob(user) {

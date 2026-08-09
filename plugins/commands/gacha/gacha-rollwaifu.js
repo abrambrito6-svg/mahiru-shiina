@@ -92,28 +92,17 @@ global.activeRolls[`${groupId}:${randomCharacter.id}`] = { user: rollOwner, time
 }
 
 const message = `
-ㅤㅤ⏜⋮ㅤㅤ꒰ㅤ꒰ㅤㅤ𖹭⃞🎲⃞𖹭ㅤㅤ꒱ㅤ꒱ㅤㅤ⋮⏜
-꒰ㅤ꒰͡ㅤ 🄽🅄🄴🅅🄾 🄿🄴🅁🅂🄾🄽🄰🄹🄴ㅤㅤ͡꒱ㅤ꒱
+╭━━━〔 🌲 NUEVO PERSONAJE🪵 〕━━━╮
 
-▓𓏴𓏴 ۪ ֹ 🄽꯭🄾꯭🄼꯭🄱꯭🅁꯭🄴 :
-╰┈➤ ❝ ${randomCharacter.name} ❞
+❀ *Nombre* » *${randomCharacter.name}*
+⚥ *Género* » *${randomCharacter.gender || 'Desconocido'}*
+✰ *Valor* » *${randomCharacter.value}*
+♡ *Estado* » *${statusText}*
+❖ *Fuente* » *${randomCharacter.source}*
 
-▓𓏴𓏴 ۪ ֹ 🅅꯭🄰꯭🄻꯭🄾꯭🅁 :
-╰┈➤ 🪙 ${randomCharacter.value}
-
-▓𓏴𓏴 ۪ ֹ 🄴꯭🅂꯭🅃꯭🄰꯭🄳꯭🄾 :
-╰┈➤ ✨ ꯭${statusText}
-
-▓𓏴𓏴 ۪ ֹ 🄳꯭🅄꯭🄴꯭🄽꯭̃🄾 :
-╰┈➤ 👤 ${ownerName}
-
-▓𓏴𓏴 ۪ ֹ 🄵꯭🅄꯭🄴꯭🄽꯭🅃꯭🄴 :
-╰┈➤ 📖 ${randomCharacter.source}
-
-┉͜┄͜─┈┉⃛┄─꒰֟፝͡ 🅸🅳: ${randomCharacter.id} ꒱─┄⃨┉┈─͡┄͡┉
-ㅤㅤㅤㅤㅤㅤ© ᑲ᥆𝗍 𝗀ɑᥴ꯭hɑ 𝗌𝗒sł꯭ᥱꭑ꒱
+╰━━〔  ID: ${randomCharacter.id} 〕━━╯
+        ✦ Navi Gacha ✦
 `
-
 await conn.sendMessage(m.chat, {
 image: { url: randomImage },
 mimetype: "image/jpeg",

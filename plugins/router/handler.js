@@ -883,7 +883,10 @@ if (!m?.__skipStats) await updateStatsAndEconomy(this, m, sender)
 console.error(error)
 }
 try {
-if (!((this.opts || global.opts || {}).noprint) && m) await (await import('../library/print.js')).default(m, this)
+// Solo imprime en consola cuando es un COMANDO
+if (!((this.opts || global.opts || {}).noprint) && m && m.plugin) {
+  await (await import('../library/print.js')).default(m, this)
+}
 } catch (error) {
 console.log(chalk.red('Error en print.js'), error)
 }

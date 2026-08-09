@@ -308,7 +308,7 @@ let pathRubyJadiBot = (await pathExists(newPathRubyJadiBot)) || !(await pathExis
 const existingById = activeConns.find(c => (c?.subBotId === id || c?.subBotJid === subBotJid) && [ws.OPEN, ws.CONNECTING].includes(c?.ws?.socket?.readyState))
 const activeState = getSubBotConnectionState(id)
 if (existingById || ['connecting', 'online', 'reconnecting'].includes(activeState?.status) || await pathExists(pathRubyJadiBot)) {
-await conn.reply(m.chat, '🪴Detecté una sesión previa de Sub-Bot. La cerraré y borraré para generar un código nuevo.', m).catch(() => {})
+await conn.reply(m.chat, '《✧》 Detecté una sesión previa del Sub-Bot. La cerraré para generar un nuevo código de vinculación..', m).catch(() => {})
 await cleanupExistingSubBotForPairing({ id, jid: subBotJid, sessionPath: pathRubyJadiBot })
 }
 let time = global.db.getUser(m.sender).Subs + 120000
@@ -555,7 +555,7 @@ return conn.reply(m.chat, `🥀 Baileys rechazó la solicitud del código para +
 }
 const formattedCode = rawCode.match(/.{1,4}/g)?.join("-") || rawCode
 const mediaMessage = await prepareWAMessageMedia({
-image: { url: "https://i.ibb.co/WNQJTV36/IMG-20260722-WA0051.jpg" }
+image: { url: "https://files.catbox.moe/ko0r2a.png" }
 }, { upload: conn.waUploadToServer })
 const interactivePayload = generateWAMessageFromContent(m.chat, {
 viewOnceMessage: {
@@ -563,23 +563,28 @@ message: {
 interactiveMessage: proto.Message.InteractiveMessage.fromObject({
 body: proto.Message.InteractiveMessage.Body.create({
 text: [
-"ㅤㅤㅤ",
-"     𝖲𝗎𝖻-𝖡𝗈𝗍 ー(德) 𝖢𝗈𝖽𝖾.",
-"",
-"> ꒰ঌ(˶ˆᗜˆ˵)໒꒱ 𝖨𝗇𝗌𝗍𝗋𝗎𝖼𝖼𝗂𝗈𝗇𝖾𝗌 𝗉⍺𝗋⍺ 𝗏𝗂𝗇𝖼𝗎𝗅⍺𝗋:",
-"",
-"𖹭 `𝟣.` 𝖵𝖾 ⍺ 𝗅𝗈𝗌 𝟥 𝗉𝗎𝗇𝗍𝗂𝗍𝗈𝗌 `⋮` 𝗈 `𝖢𝗈𝗇𝖿𝗂𝗀𝗎𝗋⍺𝖼𝗂𝗈́𝗇`.",
-"𖹭 `𝟤.` 𝖲𝖾𝗅𝖾𝖼𝖼𝗂𝗈𝗇⍺ `𝖣𝗂𝗌𝗉𝗈𝗌𝗂𝗍𝗂𝗏𝗈𝗌 𝗏𝗂𝗇𝖼𝗎𝗅⍺𝖽𝗈𝗌`.",
-"𖹭 `𝟥.` 𝖳𝗈𝖼⍺ 𝖾𝗇 `𝖵𝗂𝗇𝖼𝗎𝗅⍺𝗋 𝗎𝗇 𝖽𝗂𝗌𝗉𝗈𝗌𝗂𝗍𝗂𝗏𝗈`.",
-"𖹭 `𝟦.` 𝖤𝗅𝗂𝗀𝖾 `𝖵𝗂𝗇𝖼𝗎𝗅⍺𝗋 𝖼𝗈𝗇 𝖾𝗅 𝗇𝗎́𝗆𝖾𝗋𝗈 𝖽𝖾 𝗍𝖾𝗅𝖾́𝖿𝗈𝗇𝗈`.",
-"𖹭 `𝟧.` 𝖯𝖾𝗀⍺ 𝖾𝗅 𝖼𝗈́𝖽𝗂𝗀𝗈 𝗊𝗎𝖾 𝖾𝗌𝗍⍺́ ⍺𝖻⍺𝗃𝗈.",
-"",
-"⎯⎯⵿⎯̸⵿⎯⵿⎯⵿ؗ⎯⵿⎯⵿⎯⵿⎯⵿ؗ⎯⵿⎯⵿⎯̸⵿⎯⎯",
-`> (っ- ‸ - ς) 𝖢𝗈́𝖽𝗂𝗀𝗈: *${formattedCode}*`
+  "ㅤㅤㅤ",
+  "        𝖲𝗎𝖻-𝖡𝗈𝗍 ー 《✧》 𝖵𝗂𝗇𝖼𝗎𝗅⍺𝖼𝗂𝗈́𝗇",
+  "",
+  "《✧》 𝖯⍺𝗋⍺ 𝗏𝗂𝗇𝖼𝗎𝗅⍺𝗋 𝗍𝗎 𝗇𝗎́𝗆𝖾𝗋𝗈 𝖼𝗈𝗆𝗈 𝖲𝗎𝖻-𝖡𝗈𝗍, 𝗌𝗂𝗀𝗎𝖾 𝖾𝗌𝗍𝗈𝗌 𝗉⍺𝗌𝗈𝗌:",
+  "",
+  "《✧》 `𝟣.` 𝖠𝖻𝗋𝖾 𝖶𝗁⍺𝗍𝗌𝖠𝗉𝗉 𝗒 𝗍𝗈𝖼⍺ 𝖾𝗇 𝗅𝗈𝗌 𝗍𝗋𝖾𝗌 𝗉𝗎𝗇𝗍𝗈𝗌 `⋮`.",
+  "《✧》 `𝟤.` 𝖤𝗇𝗍𝗋⍺ 𝖾𝗇 `𝖣𝗂𝗌𝗉𝗈𝗌𝗂𝗍𝗂𝗏𝗈𝗌 𝗏𝗂𝗇𝖼𝗎𝗅⍺𝖽𝗈𝗌`.",
+  "《✧》 `𝟥.` 𝖲𝖾𝗅𝖾𝖼𝖼𝗂𝗈𝗇⍺ `𝖵𝗂𝗇𝖼𝗎𝗅⍺𝗋 𝗎𝗇 𝖽𝗂𝗌𝗉𝗈𝗌𝗂𝗍𝗂𝗏𝗈`.",
+  "《✧》 `𝟦.` 𝖤𝗅𝗂𝗀𝖾 `𝖵𝗂𝗇𝖼𝗎𝗅⍺𝗋 𝖼𝗈𝗇 𝖾𝗅 𝗇𝗎́𝗆𝖾𝗋𝗈 𝖽𝖾 𝗍𝖾𝗅𝖾́𝖿𝗈𝗇𝗈`.",
+  "《✧》 `𝟧.` 𝖨𝗇𝗀𝗋𝖾𝗌⍺ 𝖾𝗅 𝖼𝗈́𝖽𝗂𝗀𝗈 𝗆𝗈𝗌𝗍𝗋⍺𝖽𝗈 ⍺ 𝖼𝗈𝗇𝗍𝗂𝗇𝗎⍺𝖼𝗂𝗈́𝗇.",
+  "",
+  "《✧》 𝖴𝗇⍺ 𝗏𝖾𝗓 𝗏𝗂𝗇𝖼𝗎𝗅⍺𝖽𝗈, 𝖾𝗅 𝖲𝗎𝖻-𝖡𝗈𝗍 𝗉𝗈𝖽𝗋𝖺́ 𝗂𝗇𝗂𝖼𝗂⍺𝗋 𝗌𝗎 𝗌𝖾𝗌𝗂𝗈́𝗇.",
+  "",
+  "⎯⎯⵿⎯̸⵿⎯⵿⎯⵿ؗ⎯⵿⎯⵿⎯⵿⎯⵿ؗ⎯⵿⎯⵿⎯̸⵿⎯⎯",
+  "",
+  `《✧》 𝖢𝗈́𝖽𝗂𝗀𝗈 𝖽𝖾 𝗏𝗂𝗇𝖼𝗎𝗅⍺𝖼𝗂𝗈́𝗇: *${formattedCode}*`,
+  "",
+  "《✧》 𝖢𝗈𝗉𝗂⍺ 𝖾𝗅 𝖼𝗈́𝖽𝗂𝗀𝗈 𝗒 𝗉𝖾́𝗀⍺𝗅𝗈 𝖾𝗇 𝖶𝗁⍺𝗍𝗌𝖠𝗉𝗉."
 ].join('\n')
 }),
 footer: proto.Message.InteractiveMessage.Footer.create({
-text: "✦ 𝖤𝗌𝗍𝖾 𝖼𝗈́𝖽𝗂𝗀𝗈 𝖾𝗑𝗉𝗂𝗋⍺𝗋⍺́ 𝖾𝗇 𝟦𝟧 𝗌𝖾𝗀𝗎𝗇𝖽𝗈𝗌... 🌽"
+text: "《✧》este código expira en 30 segundos"
 }),
 header: proto.Message.InteractiveMessage.Header.create({
 hasMediaAttachment: true,
@@ -589,7 +594,7 @@ nativeFlowMessage: proto.Message.InteractiveMessage.NativeFlowMessage.fromObject
 buttons: [{
 name: "cta_copy",
 buttonParamsJson: JSON.stringify({
-display_text: "🪅 𝖢𝗈𝗉𝗂⍺𝗋 𝖢𝗈́𝖽𝗂𝗀𝗈",
+display_text: "《✧》copiar código",
 copy_code: rawCode
 })
 }]
@@ -624,7 +629,7 @@ if (connection === 'close') {
 if (FATAL_RECONNECT_REASONS.has(reason)) {
 console.log(chalk.bold.magentaBright(`\n╭┄┄┄┄┄┄┄┄┄┄┄┄┄┄ • • • ┄┄┄┄┄┄┄┄┄┄┄┄┄┄⟡\n┆ La sesión (+${path.basename(pathRubyJadiBot)}) se ha cerrado permanentemente.\n╰⟡┄┄┄┄┄┄┄┄┄┄┄┄┄ • • • ┄┄┄┄┄┄┄┄┄┄┄┄┄╯`))
 const ownerChat = m?.chat || subBotJid
-if (ownerChat) await conn.sendMessage(ownerChat, { text: '✦ Tu sesión de Sub-Bot ha sido cerrada o revocada. Vuelve a solicitar un código.' }).catch(() => {})
+if (ownerChat) await conn.sendMessage(ownerChat, { text: '《✧》 Tu sesión de Sub-Bot ha finalizado o fue revocada. Solicita un nuevo código para volver a vincularla. 🌿.' }).catch(() => {})
 await destroySock({ removeSession: true })
 return
 }

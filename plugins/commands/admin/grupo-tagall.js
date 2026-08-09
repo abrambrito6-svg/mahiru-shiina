@@ -1,7 +1,7 @@
 const handler = async (m, { isOwner, isAdmin, conn, text, participants = [], args, command, usedPrefix }) => {
 if (usedPrefix == 'a' || usedPrefix == 'A') return;
 
-const botname = global.botname || 'Ruby';
+const botname = global.botname || 'Mahiru';
 
 m.react('✅');
 if (!Array.isArray(participants) || !participants.length) return conn.reply(m.chat, `${emoji} No pude obtener la lista de participantes del grupo.`, m);

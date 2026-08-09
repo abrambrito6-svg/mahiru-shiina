@@ -4,7 +4,7 @@ const user = global.db.getUser(userId);
 
 if (command === 'setmeta') {
 if (!text) {
-return m.reply(`${global.emoji} *Por favor, escribe el pack y el autor.*\n\n> ✎ *Ejemplo completo:* ${usedPrefix + command} Ruby • Dioneibi\n> ✎ *Solo descripción:* ${usedPrefix + command} MiNombre\n> ✎ *Solo autor:* ${usedPrefix + command} • MiAutor`);
+return m.reply(`${global.emoji} *Por favor, escribe el pack y el autor.*\n\n> ✎ *Ejemplo completo:* ${usedPrefix + command} Mahiru • Navi\n> ✎ *Solo descripción:* ${usedPrefix + command} MiNombre\n> ✎ *Solo autor:* ${usedPrefix + command} • MiAutor`);
 }
 
 let [packInput, authorInput] = text.split(/[\u2022|]/).map(v => v ? v.trim() : '');

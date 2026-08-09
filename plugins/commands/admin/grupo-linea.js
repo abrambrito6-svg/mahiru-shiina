@@ -35,8 +35,8 @@ let handler = async (m, { conn, args }) => {
             ? usuariosEnLinea.map((jid) => `✧ @${jid.split('@')[0]}`).join('\n')
             : '*✧ No hay participantes visibles en línea en este momento :c.*'
 
-        const mensaje = `*♡ Lista de usuarios en línea:*\n\n${listaEnLinea}\n\n> Ruby Hoshino Bot`
-        const thumbnail = await fetchThumbnailBuffer(RUBY_ONLINE_THUMBNAIL_URL)
+        const mensaje = `*♡ Lista de usuarios en línea:*\n\n${listaEnLinea}\n\n> ꒰ঌ 𝙈𝙖𝙝𝙞𝙧𝙪 𝘽𝙤𝙩 ໒꒱ ✧`
+        const thumbnail = await fetchThumbnailBuffer(Mahiru_ONLINE_THUMBNAIL_URL)
 
         await conn.sendMessage(m.chat, {
             text: mensaje,
