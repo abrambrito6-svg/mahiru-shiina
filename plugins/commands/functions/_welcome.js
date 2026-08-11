@@ -7,7 +7,7 @@ const CANAL = 'https://whatsapp.com/channel/0029Vb88DAM0G0XiQes3K42c'
 const COMUNIDAD = 'https://chat.whatsapp.com/DmJuFZyRl01FiDrlghlp77'
 
 const AUDIO_WELCOME = 'https://files.catbox.moe/k01h40.mp4'
-const AUDIO_GOODBYE = 'https://files.catbox.moe/eb1v0p.mp3'
+const AUDIO_GOODBYE = 'https://files.catbox.moe/m9hzd7.mp4'
 
 function normalizeMentionJid(value) {
   if (!value) return null

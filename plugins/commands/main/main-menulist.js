@@ -39,155 +39,134 @@ const defaultMenu = {
 > ✿ 𝗩𝗲𝗿𝘀𝗶𝗼́𝗻 › %version`.trim()
 }
 
-let handler = async (m, { conn, usedPrefix }) => {
+    
+      
+ let handler = async (m, { conn, usedPrefix }) => {
+  const prefix = typeof usedPrefix === 'string' ? usedPrefix : '.'
+
   try {
-    const prefix = typeof usedPrefix === 'string' ? usedPrefix : '.'
-
-    const user = (global.db && typeof global.db.getUser === 'function')
-      ? global.db.getUser(m.sender)
-      : {}
-    const exp = user.exp || 0
-    const level = user.level || 0
-    const role = user.role || 'Newbie'
-
     let name = 'Usuario'
-    try {
-      name = await conn.getName(m.sender)
-    } catch (e) {}
+    try { name = await conn.getName(m.sender) } catch (e) {}
 
-    const _uptime = process.uptime() * 1000
-    let _muptime
-    if (process.send) {
-      process.send('uptime')
-      _muptime = await new Promise(function (resolve) {
-        process.once('message', resolve)
-        setTimeout(resolve, 1000)
-      }) * 1000
-    }
+    const botname = getBotDisplayName(conn)
+    const uptime = clockString(process.uptime() * 1000)
+    const nodeVer = process.versions?.node || 'N/A'
+    const version = global.vs || global.version || '2.2.0'
 
-    const muptime = clockString(_muptime)
-    const uptime = clockString(_uptime)
     let totalreg = 0
     try {
       totalreg = await Promise.resolve(
-        global.db && typeof global.db.countUsers === 'function'
-          ? global.db.countUsers()
-          : 0
+        global.db?.countUsers ? global.db.countUsers() : 0
       )
-    } catch (e) {
-      totalreg = 0
-    }
-
-    const nodeVer = (process.versions && process.versions.node) || 'N/A'
-    const version = (global.vs || global.version || '2.2.0')
-
-    const fkontak = await getMenuQuoted(m)
-    const media = await getMenuMedia(conn)
-
-    const sections = [{
-      title: '*OWNER VER EL CREADOR DEL BOT*',
-      rows: [
-        { title: 'VER OWNER', description: 'lista completa de comandos', id: prefix + 'owner' },
-        { title: '᭝ 𝗠𝗘𝗡𝗨 𝗗𝗘𝗦𝗖𝗔𝗥𝗚𝗔𝗦', description: 'musica, video, tiktok, ig, fb y mas', id: prefix + 'menudescargas' },
-        { title: '᭝ 𝗠𝗘𝗡𝗨 𝗘𝗖𝗢𝗡𝗢𝗠𝗜𝗔', description: 'rpg, economia, mina, caza y aventura', id: prefix + 'menueconomia' },
-        { title: '᭝ 𝗠𝗘𝗡𝗨 𝗚𝗔𝗖𝗛𝗔', description: 'gacha, roll y coleccion de waifus', id: prefix + 'menugacha' },
-        { title: '᭝ 𝗠𝗘𝗡𝗨 𝗦𝗧𝗜𝗖𝗞𝗘𝗥𝗦', description: 'crea stickers y animados', id: prefix + 'menusticker' },
-        { title: '᭝ 𝗠𝗘𝗡𝗨 𝗧𝗢𝗢𝗟𝗦', description: 'herramientas y utilidades del bot', id: prefix + 'menuherramientas' },
-        { title: '᭝ 𝗠𝗘𝗡𝗨 𝗣𝗘𝗥𝗙𝗜𝗟', description: 'tu perfil, registro y nivel', id: prefix + 'menuperfil' },
-        { title: '᭝ 𝗠𝗘𝗡𝗨 𝗚𝗥𝗨𝗣𝗢𝗦', description: 'comandos para administrar grupos', id: prefix + 'menugrupo' },
-        { title: '᭝ 𝗠𝗘𝗡𝗨 𝗔𝗡𝗜𝗠𝗘', description: 'reacciones y busquedas de anime', id: prefix + 'menuanime' },
-        { title: '᭝ 𝗠𝗘𝗡𝗨 𝗝𝗨𝗘𝗚𝗢𝗦', description: 'minijuegos para jugar en el grupo', id: prefix + 'menujuegos' },
-        { title: '᭝ 𝗠𝗘𝗡𝗨 𝗡𝗦𝗙𝗪', description: 'comandos +18 solo para adultos', id: prefix + 'menunsfw' },
-        { title: '᭝ 𝗠𝗘𝗡𝗨 𝗕𝗨𝗦𝗤𝗨𝗘𝗗𝗔𝗦', description: 'busquedas de google, letras, info', id: prefix + 'menubusquedas' }
-      ]
-    }]
-
-    let bodyText = `
-
-> Elige una categoria abajo
-`.trim()
-
-    bodyText = bodyText
-      .replace(/%name/g, name)
-      .replace(/%exp/g, String(exp))
-      .replace(/%level/g, String(level))
-      .replace(/%role/g, String(role))
-
-    const botname = getBotDisplayName(conn)
+    } catch (e) {}
 
     const beforeText = defaultMenu.before
       .replace(/%name/g, name)
       .replace(/%botname/g, botname)
-      .replace(/%muptime/g, muptime)
+      .replace(/%muptime/g, uptime)
       .replace(/%uptime/g, uptime)
       .replace(/%totalreg/g, String(totalreg))
       .replace(/%node/g, String(nodeVer))
       .replace(/%version/g, String(version))
 
-    const nativeButtons = [
-      {
-        name: 'quick_reply',
-        buttonParamsJson: JSON.stringify({
-          display_text: '',
-          id: prefix + ''
-        })
-      },
-      {
-        name: 'single_select',
-        buttonParamsJson: JSON.stringify({
-          title: '《✧》 VER MENU',
-          sections: sections
-        })
-      }
-    ]
+    const sections = [{
+      title: 'MENU PRINCIPAL',
+      rows: [
+        { title: 'VER OWNER', description: 'creador del bot', id: prefix + 'owner' },
+        { title: 'MENU DESCARGAS', description: 'musica, video, tiktok, ig, fb', id: prefix + 'menudescargas' },
+        { title: 'MENU ECONOMIA', description: 'rpg, economia, mina, caza', id: prefix + 'menueconomia' },
+        { title: 'MENU GACHA', description: 'gacha, roll y waifus', id: prefix + 'menugacha' },
+        { title: 'MENU STICKERS', description: 'crea stickers', id: prefix + 'menusticker' },
+        { title: 'MENU TOOLS', description: 'herramientas', id: prefix + 'menuherramientas' },
+        { title: 'MENU PERFIL', description: 'perfil y nivel', id: prefix + 'menuperfil' },
+        { title: 'MENU GRUPOS', description: 'admin de grupos', id: prefix + 'menugrupo' },
+        { title: 'MENU ANIME', description: 'anime y reacciones', id: prefix + 'menuanime' },
+        { title: 'MENU JUEGOS', description: 'minijuegos', id: prefix + 'menujuegos' },
+        { title: 'MENU NSFW', description: 'solo adultos', id: prefix + 'menunsfw' },
+        { title: 'MENU BUSQUEDAS', description: 'google, letras, info', id: prefix + 'menubusquedas' }
+      ]
+    }]
 
-    const interactiveMessage = proto.Message.InteractiveMessage.fromObject({
-      header: proto.Message.InteractiveMessage.Header.fromObject({
-        title: '',
-        hasMediaAttachment: true,
-        imageMessage: media.imageMessage
-      }),
-      body: proto.Message.InteractiveMessage.Body.fromObject({
-        text: beforeText + '\n\n' + bodyText
-      }),
-      footer: proto.Message.InteractiveMessage.Footer.fromObject({
-        text: 'usa #menumanual si no puedes usar los botones · By Navi'
-      }),
-      nativeFlowMessage: proto.Message.InteractiveMessage.NativeFlowMessage.fromObject({
-        buttons: nativeButtons,
-        messageParamsJson: JSON.stringify({ version: 1 })
-      })
-    })
+    const listText =
+      beforeText +
+      '\n\n《✧》 *CATEGORIAS*\n' +
+      sections[0].rows.map(r => `✦ ${r.id} — ${r.description}`).join('\n') +
+      '\n\n_By Navi_'
 
-    const msgi = generateWAMessageFromContent(
-      m.chat,
-      {
-        viewOnceMessage: {
-          message: {
-            messageContextInfo: {
-              deviceListMetadata: {},
-              deviceListMetadataVersion: 2
-            },
-            interactiveMessage: interactiveMessage
-          }
-        }
-      },
-      { userJid: conn.user.jid, quoted: fkontak || m }
-    )
-
-    await conn.relayMessage(m.chat, msgi.message, { messageId: msgi.key.id })
+    // --- 1) Intentamos menú interactivo con imagen ---
     try {
-      if (m && typeof m.react === 'function') await m.react('✅')
-    } catch (e) {}
+      const media = await getMenuMedia(conn)
+
+      const interactiveMessage = proto.Message.InteractiveMessage.fromObject({
+        header: proto.Message.InteractiveMessage.Header.fromObject({
+          title: '',
+          hasMediaAttachment: !!media?.imageMessage,
+          ...(media?.imageMessage ? { imageMessage: media.imageMessage } : {})
+        }),
+        body: proto.Message.InteractiveMessage.Body.fromObject({
+          text: beforeText + '\n\n> Elige una categoria abajo'
+        }),
+        footer: proto.Message.InteractiveMessage.Footer.fromObject({
+          text: 'By Navi · si no ves botones usa ' + prefix + 'menumanual'
+        }),
+        nativeFlowMessage: proto.Message.InteractiveMessage.NativeFlowMessage.fromObject({
+          buttons: [{
+            name: 'single_select',
+            buttonParamsJson: JSON.stringify({
+              title: 'VER MENU',
+              sections
+            })
+          }]
+        })
+      })
+
+      const msgi = generateWAMessageFromContent(
+        m.chat,
+        {
+          viewOnceMessage: {
+            message: {
+              messageContextInfo: {
+                deviceListMetadata: {},
+                deviceListMetadataVersion: 2
+              },
+              interactiveMessage
+            }
+          }
+        },
+        { userJid: conn.user.jid, quoted: m }
+      )
+
+      const sent = await conn.relayMessage(m.chat, msgi.message, { messageId: msgi.key.id })
+      if (sent) {
+        try { if (m.react) await m.react('✅') } catch (e) {}
+        return
+      }
+      throw new Error('relay vacío')
+    } catch (err) {
+      console.error('[menu] interactive falló:', err?.message || err)
+    }
+
+    // --- 2) Fallback: imagen + caption ---
+    try {
+      await conn.sendMessage(m.chat, {
+        image: { url: 'https://files.catbox.moe/31lq71.png' },
+        caption: listText
+      }, { quoted: m })
+      try { if (m.react) await m.react('✅') } catch (e) {}
+      return
+    } catch (err2) {
+      console.error('[menu] imagen falló:', err2?.message || err2)
+    }
+
+    // --- 3) Fallback final: solo texto ---
+    await conn.sendMessage(m.chat, { text: listText }, { quoted: m })
+    try { if (m.react) await m.react('✅') } catch (e) {}
   } catch (e) {
-    console.error('[menu]', e)
-    await conn.reply(
-      m.chat,
-      '꒰ 💔 Oops... ꒱ 𝗻𝗼 𝘀𝗲 𝗽𝘂𝗱𝗼 𝗰𝗮𝗿𝗴𝗮𝗿 𝗲𝗹 𝗺𝗲𝗻𝘂́.\n\n*Razón:* ' + e,
-      m
-    )
+    console.error('[menu] ERROR:', e)
+    await conn.reply(m.chat, 'Menu error: ' + (e?.message || e), m)
   }
 }
+  
 
 handler.help = ['menu']
 handler.tags = ['main']
