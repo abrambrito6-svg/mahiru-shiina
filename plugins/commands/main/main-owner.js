@@ -2,7 +2,7 @@ let handler = async (m, { conn }) => {
   await conn.sendContact(
     m.chat,
     [
-      ['50256037776', '👑 Navi | Mahiru • Shiina']
+      ['50249372443', '👑 Navi | Mahiru • Shiina']
     ],
     m
   )

@@ -337,7 +337,10 @@ await shutdownDatabaseAndExit(1, lastDisconnect?.error || new Error(`Baileys clo
 return
 }
 if (reconnectTimer) return
-if ([408, 428, 429].includes(Number(statusCode))) cleanupTransientSessionState()
+// NO borrar pre-key/session/sender-key aquí: hacerlo en desconexiones
+// transitorias (timeouts, rate limits) corrompe las llaves de cifrado
+// y provoca el 401/403 que obliga a re-escanear. Baileys reconecta
+// solo sin necesidad de borrar nada.
 const rateLimitDelay = [429, 503].includes(Number(statusCode)) ? 30000 : 0
 const exponentialDelay = Math.max(rateLimitDelay, RECONNECT_BASE_DELAY_MS * (2 ** reconnectAttempt))
 const jitter = Math.floor(Math.random() * 1000)
@@ -388,7 +391,6 @@ return true
 };
 await global.reloadHandler(false)
 global.rutaJadiBot = join(process.cwd(), global.jadi || 'MahiruJadiBots')
-import('./web-server.js').catch(console.error)
 function hasValidSubBotCredentials(sessionPath) {
 try {
 const credsPath = join(sessionPath, 'creds.json')

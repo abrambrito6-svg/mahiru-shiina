@@ -19,14 +19,14 @@ global.botNumber = ''
 global.owner = [
   ['50256037776', '✦ 𝐌𝐚𝐡𝐢𝐫𝐮 𝐒𝐡𝐢𝐢𝐧𝐚 ✦', true],
     
-['593962660107', 'SEBAS', true],
+['', 'SEBAS', true],
     
-['527122304901', 'bot', true],
+['', 'bot', true],
     
- ['50244765267', 'mahiru', true],
+ ['50247843922', 'mahiru', true],
 
  
-  ['50256037776', 'Mahiru Shiina', true],
+  ['5024937 2443', 'Mahiru Shiina', true],
     
 ['50244765267', 'shiina', true]
 ]
@@ -37,11 +37,11 @@ global.github = {
   user: 'abrambrito6-svg',
   repo: 'mahiru-shiina',
   branch: 'main',
-  token: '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'
+  token: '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'
 }
 
 global.mods = []
-global.suittag = ['50244765267']
+global.suittag = ['4937 2443']
 global.prems = []
 
 

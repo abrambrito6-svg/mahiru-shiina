@@ -168,10 +168,10 @@ const defaultMenu = {
 }
   
 
-handler.help = ['menu']
-handler.tags = ['main']
+handler.help = ['menu1']
+handler.tags = ['main1']
 handler.register = true
-handler.command = ['menu', 'menú', 'help', 'listmenu']
+handler.command = ['menu1', 'menú1', 'help1', 'listmenu1']
 
 export default handler
 
